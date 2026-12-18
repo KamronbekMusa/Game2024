@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2048</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--tg-theme-bg-color, #faf8ef);
+      color: var(--tg-theme-text-color, #776e65);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .header {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #776e65;
+    }
+
+    .scores {
+      display: flex;
+      gap: 8px;
+    }
+
+    .score-box {
+      background: #bbada0;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-align: center;
+      min-width: 70px;
+    }
+
+    .score-box .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .score-box .value {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .new-game-btn {
+      background: #8f7a66;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .new-game-btn:active {
+      opacity: 0.85;
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      color: #776e65;
+      opacity: 0.8;
+    }
+
+    .board-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: #bbada0;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 10px;
+      aspect-ratio: 1;
+    }
+
+    .cell {
+      background: rgba(238, 228, 218, 0.35);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.8rem;
+      transition: all 0.1s;
+    }
+
+    /* Ranglar */
+    .tile-2    { background: #eee4da; color: #776e65; }
+    .tile-4    { background: #ede0c8; color: #776e65; }
+    .tile-8    { background: #f2b179; color: #f9f6f2; }
+    .tile-16   { background: #f59563; color: #f9f6f2; }
+    .tile-32   { background: #f67c5f; color: #f9f6f2; }
+    .tile-64   { background: #f65e3b; color: #f9f6f2; }
+    .tile-128  { background: #edcf72; color: #f9f6f2; font-size: 1.5rem; }
+    .tile-256  { background: #edcc61; color: #f9f6f2; font-size: 1.5rem; }
+    .tile-512  { background: #edc850; color: #f9f6f2; font-size: 1.5rem; }
+    .tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 1.3rem; }
+    .tile-2048 { background: #edc22e; color: #f9f6f2; font-size: 1.3rem; }
+    .tile-super{ background: #3c3a32; color: #f9f6f2; font-size: 1.2rem; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(238, 228, 218, 0.85);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      z-index: 10;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .overlay h2 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #776e65;
+    }
+
+    .overlay p {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    .overlay button {
+      background: #8f7a66;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: #776e65;
+      opacity: 0.7;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">2048</div>
+    <div class="scores">
+      <div class="score-box">
+        <div class="label">Ball</div>
+        <div class="value" id="score">0</div>
+      </div>
+      <div class="score-box">
+        <div class="label">Eng yaxshi</div>
+        <div class="value" id="best">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="new-game-btn" onclick="newGame()">Yangi o‘yin</button>
+    <div class="hint">← → ↑ ↓ yoki suring</div>
+  </div>
+
+  <div class="board-container">
+    <div class="board" id="board"></div>
+    <div class="overlay" id="overlay">
+      <h2 id="overlay-title">O‘yin tugadi!</h2>
+      <p id="overlay-text">Ball: 0</p>
+      <button onclick="newGame()">Qayta o‘ynash</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    Bir xil raqamlarni birlashtiring va 2048 ga erishing!
+  </div>
+
+  <script>
+    // Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      // Yengil tema uchun
+      try {
+        tg.setHeaderColor('#faf8ef');
+        tg.setBackgroundColor('#faf8ef');
+      } catch(e) {}
+    }
+
+    const SIZE = 4;
+    let grid = [];
+    let score = 0;
+    let best = localStorage.getItem('2048-best') || 0;
+    let gameOver = false;
+    let won = false;
+
+    document.getElementById('best').textContent = best;
+
+    function createEmptyGrid() {
+      return Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
+    }
+
+    function addRandomTile() {
+      const empty = [];
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          if (grid[r][c] === 0) empty.push({ r, c });
+        }
+      }
+      if (empty.length === 0) return;
+      const { r, c } = empty[Math.floor(Math.random() * empty.length)];
+      grid[r][c] = Math.random() < 0.9 ? 2 : 4;
+    }
+
+    function draw() {
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          const value = grid[r][c];
+          if (value) {
+            cell.textContent = value;
+            cell.classList.add(value <= 2048 ? `tile-${value}` : 'tile-super');
+          }
+          board.appendChild(cell);
+        }
+      }
+      document.getElementById('score').textContent = score;
+      if (score > best) {
+        best = score;
+        localStorage.setItem('2048-best', best);
+        document.getElementById('best').textContent = best;
+      }
+    }
+
+    function slide(row) {
+      let arr = row.filter(x => x !== 0);
+      for (let i = 0; i < arr.length - 1; i++) {
+        if (arr[i] === arr[i + 1]) {
+          arr[i] *= 2;
+          score += arr[i];
+          arr[i + 1] = 0;
+        }
+      }
+      arr = arr.filter(x => x !== 0);
+      while (arr.length < SIZE) arr.push(0);
+      return arr;
+    }
+
+    function moveLeft() {
+      let moved = false;
+      for (let r = 0; r < SIZE; r++) {
+        const original = [...grid[r]];
+        grid[r] = slide(grid[r]);
+        if (original.join() !== grid[r].join()) moved = true;
+      }
+      return moved;
+    }
+
+    function moveRight() {
+      let moved = false;
+      for (let r = 0; r < SIZE; r++) {
+        const original = [...grid[r]];
+        grid[r] = slide(grid[r].reverse()).reverse();
+        if (original.join() !== grid[r].join()) moved = true;
+      }
+      return moved;
+    }
+
+    function moveUp() {
+      let moved = false;
+      for (let c = 0; c < SIZE; c++) {
+        let col = [grid[0][c], grid[1][c], grid[2][c], grid[3][c]];
+        const original = [...col];
+        col = slide(col);
+        for (let r = 0; r < SIZE; r++) grid[r][c] = col[r];
+        if (original.join() !== col.join()) moved = true;
+      }
+      return moved;
+    }
+
+    function moveDown() {
+      let moved = false;
+      for (let c = 0; c < SIZE; c++) {
+        let col = [grid[0][c], grid[1][c], grid[2][c], grid[3][c]];
+        const original = [...col];
+        col = slide(col.reverse()).reverse();
+        for (let r = 0; r < SIZE; r++) grid[r][c] = col[r];
+        if (original.join() !== col.join()) moved = true;
+      }
+      return moved;
+    }
+
+    function canMove() {
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          if (grid[r][c] === 0) return true;
+          if (c < SIZE - 1 && grid[r][c] === grid[r][c + 1]) return true;
+          if (r < SIZE - 1 && grid[r][c] === grid[r + 1][c]) return true;
+        }
+      }
+      return false;
+    }
+
+    function checkWin() {
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          if (grid[r][c] === 2048) return true;
+        }
+      }
+      return false;
+    }
+
+    function showOverlay(title, text) {
+      document.getElementById('overlay-title').textContent = title;
+      document.getElementById('overlay-text').textContent = text;
+      document.getElementById('overlay').classList.add('show');
+    }
+
+    function handleMove(direction) {
+      if (gameOver) return;
+
+      let moved = false;
+      if (direction === 'left') moved = moveLeft();
+      else if (direction === 'right') moved = moveRight();
+      else if (direction === 'up') moved = moveUp();
+      else if (direction === 'down') moved = moveDown();
+
+      if (moved) {
+        addRandomTile();
+        draw();
+
+        if (!won && checkWin()) {
+          won = true;
+          showOverlay('🎉 Tabriklayman!', `Siz 2048 ga erishdingiz! Ball: ${score}`);
+        } else if (!canMove()) {
+          gameOver = true;
+          showOverlay('O‘yin tugadi!', `Ball: ${score}`);
+        }
+      }
+    }
+
+    function newGame() {
+      grid = createEmptyGrid();
+      score = 0;
+      gameOver = false;
+      won = false;
+      document.getElementById('overlay').classList.remove('show');
+      addRandomTile();
+      addRandomTile();
+      draw();
+    }
+
+    // Klaviatura
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+        const map = {
+          ArrowLeft: 'left',
+          ArrowRight: 'right',
+          ArrowUp: 'up',
+          ArrowDown: 'down'
+        };
+        handleMove(map[e.key]);
+      }
+    });
+
+    // Sensor (telefon uchun)
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (!touchStartX || !touchStartY) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const absDx = Math.abs(dx);
+      const absDy = Math.abs(dy);
+
+      if (Math.max(absDx, absDy) < 30) return; // juda kichik harakat
+
+      if (absDx > absDy) {
+        handleMove(dx > 0 ? 'right' : 'left');
+      } else {
+        handleMove(dy > 0 ? 'down' : 'up');
+      }
+
+      touchStartX = 0;
+      touchStartY = 0;
+    }, { passive: true });
+
+    // O‘yinni boshlash
+    newGame();
+  </script>
+</body>
+</html>
