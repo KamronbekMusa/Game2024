@@ -138,6 +138,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
 <script>
 /* ===== Конфигурация ===== */
 const CFG={
+  API_BASE:'https://game2024-3jff.onrender.com', // Render сервери
   ADSGRAM_BLOCK_ID:'',            // <-- сюда вставьте Block ID из Adsgram. Пока пусто = демо-реклама (3 сек)
   TICKET_MS:30*60000,TICKET_MAX:5,BOOST_MAX:3,
   MAX_LVL:24,                     // макс. уровень бустера; восстановление = (25 - уровень) ч: 24 ч -> 1 ч
@@ -154,9 +155,57 @@ en:{coins:'Coins',tickets:'Tickets',best:'Best',ready:'Ready to play?',goal:'Mer
 /* ===== Состояние ===== */
 const KEY='2048-state-v1';
 const fresh=()=>({v:1,coins:50,best:0,tickets:5,ticketNext:0,boosts:{undo:{n:3,l:1,next:0},shuffle:{n:3,l:1,next:0},erase:{n:3,l:1,next:0}},chests:[null,null,null,null],set:{lang:'ru',sound:true,vib:true},stats:{games:0,maxTile:0},game:null});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1&&s.set&&['ru','uz','en'].includes(s.set.lang)&&s.boosts&&['undo','shuffle','erase'].every(k=>s.boosts[k]&&Number.isFinite(s.boosts[k].n)&&Number.isFinite(s.boosts[k].l))&&Array.isArray(s.chests)&&s.chests.length===4&&s.stats)return Object.assign(fresh(),s)}catch(e){}return fresh()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(fresh(),s)}catch(e){}return fresh()}
 let S=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ===== Сервер API: Telegram initData билан хавфсиз уланиш ===== */
+const API={online:false,player:null,leaderboards:{},pending:false};
+function telegramInitData(){return window.Telegram?.WebApp?.initData||''}
+async function apiRequest(path,options={}){
+  const initData=telegramInitData();
+  if(!initData)throw new Error('Telegram Mini App ichidan oching');
+  const headers={'Content-Type':'application/json','X-Telegram-Init-Data':initData,...(options.headers||{})};
+  const response=await fetch(CFG.API_BASE+path,{...options,headers});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.message||data.error||('HTTP '+response.status));
+  return data;
+}
+async function connectServer(){
+  if(API.pending||!telegramInitData())return;
+  API.pending=true;
+  try{
+    const data=await apiRequest('/api/me');API.player=data.player;API.online=true;
+    // Ҳозирча сервердан фақат тасдиқланган рекорд/статистикани оламиз.
+    S.best=Math.max(S.best,Number(data.player.bestScore)||0);
+    S.stats.games=Math.max(S.stats.games,Number(data.player.gamesPlayed)||0);
+    S.stats.maxTile=Math.max(S.stats.maxTile,Number(data.player.maxTile)||0);
+    save();renderAll();
+    $('accountInfo').textContent=data.player.username?'@'+data.player.username:data.player.displayName;
+  }catch(error){console.warn('API connection:',error.message);$('accountInfo').textContent='Server: '+error.message;}
+  finally{API.pending=false;}
+}
+async function sendGameResult(game){
+  if(!game||game.sentToServer||!telegramInitData())return;
+  game.sentToServer=true;save();
+  try{
+    const maxTile=Math.max(0,...game.tiles.map(t=>Number(t.v)||0));
+    await apiRequest('/api/game/result',{method:'POST',body:JSON.stringify({gameId:game.gameId,score:game.score,maxTile})});
+    API.online=true;
+  }catch(error){game.sentToServer=false;save();console.warn('Natijani serverga yuborib bo‘lmadi:',error.message);}
+}
+async function loadLeaderboard(){
+  if(!telegramInitData())return;
+  const period=ratingPeriod;
+  try{
+    const data=await apiRequest('/api/leaderboard?period='+period);
+    API.leaderboards[period]=data.entries||[];
+    const box=document.querySelector('#ratingPage .card');
+    if(!box)return;
+    const rows=API.leaderboards[period];
+    box.innerHTML=rows.length?'<div style="display:grid;gap:9px">'+rows.map(r=>`<div class="card-row" style="border-bottom:1px solid #30415b;padding-bottom:8px"><b>#${r.rank} ${escapeHtml(r.display_name||'Player')}</b><strong>${Number(r.score)||0}</strong></div>`).join('')+'</div>':'<div class="empty">Hozircha natijalar yo‘q</div>';
+  }catch(error){console.warn('Leaderboard:',error.message)}
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const $=id=>document.getElementById(id);
 const tr=(k,p)=>{let s=(I18N[S.set.lang]||I18N.ru)[k]??I18N.ru[k]??k;if(p)for(const x in p)s=s.replace('{'+x+'}',p[x]);return s};
 const regenH=l=>25-Math.min(l,CFG.MAX_LVL);
@@ -240,7 +289,7 @@ function spend(k){const b=S.boosts[k];b.n--;if(!b.next)b.next=Date.now()+regenMs
 function setErase(on){eraseMode=on;$('boardWrap').classList.toggle('erase-on',on);$('bErase').classList.toggle('on',on);const h=$('hint');h.textContent=tr(on?'eraseHint':'swipe');h.classList.toggle('warn',on)}
 function eraseTile(id){const g=G();if(!g||!eraseMode)return;const i=g.tiles.findIndex(t=>t.id===id);if(i<0)return;g.tiles.splice(i,1);g.snap=null;spend('erase');setErase(false);buzz('hard');snd('tap');renderTiles();save();renderAll()}
 /* ===== Жизненный цикл игры ===== */
-function begin(){S.game={tiles:[],score:0,over:false,cont:false,nid:1,snap:null};spawn();spawn();setErase(false);save();fullRebuild();showPage('gamePage');renderAll()}
+function begin(){S.game={tiles:[],score:0,over:false,cont:false,nid:1,snap:null,gameId:(crypto.randomUUID?crypto.randomUUID():('g'+Date.now()+Math.random().toString(36).slice(2,10)))};spawn();spawn();setErase(false);save();fullRebuild();showPage('gamePage');renderAll()}
 function startNew(){if(S.tickets<=0){modal({title:tr('noTicketsT'),text:tr('noTicketsX'),btns:[{l:tr('watchPlay'),cls:'primary-btn',fn:async()=>{if(await watchAd())begin();else showPage('homePage')}},{l:tr('cancel'),fn:()=>showPage('homePage')}]});return}
   S.tickets--;if(!S.ticketNext)S.ticketNext=Date.now()+CFG.TICKET_MS;begin()}
 function showGameOver(){const g=G();if(!g)return;g.over=true;save();setErase(false);snd('over');buzz('err');
@@ -252,7 +301,7 @@ function showGameOver(){const g=G();if(!g)return;g.over=true;save();setErase(fal
 function applyContinue(){const g=G();g.over=false;g.cont=true;g.snap=null;
   if(!canMove()){const rm=[...g.tiles].sort((a,b)=>a.v-b.v||Math.random()-.5).slice(0,4).map(t=>t.id);g.tiles=g.tiles.filter(t=>!rm.includes(t.id))}
   save();fullRebuild();renderAll();showPage('gamePage')}
-function settleGame(){const g=G();if(!g)return;S.stats.games++;S.stats.maxTile=Math.max(S.stats.maxTile,...g.tiles.map(t=>t.v),0);
+function settleGame(){const g=G();if(!g)return;sendGameResult(g);S.stats.games++;S.stats.maxTile=Math.max(S.stats.maxTile,...g.tiles.map(t=>t.v),0);
   if(g.score>=CFG.CHEST_MIN_SCORE){const slot=S.chests.indexOf(null);
     if(slot<0)toast(tr('chestFull'));
     else{const tier=g.score<1500?0:g.score<6000?1:2,T=CFG.CHESTS[tier];S.chests[slot]={tier,reward:T.min+Math.floor(Math.random()*(T.max-T.min+1)),readyAt:Date.now()+T.h*3600000};toast(tr('chestGot',{h:T.h}))}}
@@ -275,7 +324,7 @@ function renderBoosters(){$('boosterList').innerHTML=['undo','shuffle','erase'].
 function renderChests(){const now=Date.now();$('chestGrid').innerHTML=S.chests.map((c,i)=>{if(!c)return`<div class="slot empty"><span class="si">▫️</span><small>${tr('chestEmpty')}</small></div>`;const T=CFG.CHESTS[c.tier];
   return`<div class="slot"><span class="si">${T.icon}</span><b>${tr('chestName',{h:T.h})}</b>${now>=c.readyAt?`<small class="ok">${tr('chestReady')}</small><button class="small-btn hi" data-act="copen" data-arg="${i}">${tr('chestOpen')}</button>`:`<small data-tick="chest:${i}"></small><button class="small-btn" data-act="cspeed" data-arg="${i}">📺 −1 ${tr('h')}</button>`}</div>`}).join('')}
 let ratingPeriod='all';
-function renderRating(){document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));$('ratingPeriodT').textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod])}
+function renderRating(){document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));$('ratingPeriodT').textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod]);if(API.online||telegramInitData())loadLeaderboard()}
 function renderAll(){const g=G(),B=S.boosts;
   document.querySelectorAll('.w-coins').forEach(e=>e.textContent=S.coins);document.querySelectorAll('.w-tickets').forEach(e=>e.textContent=S.tickets+'/'+CFG.TICKET_MAX);renderRating();
   $('coins').textContent=S.coins;$('tickets').textContent=S.tickets+'/'+CFG.TICKET_MAX;$('bestHome').textContent=S.best;$('best').textContent=S.best;
@@ -311,10 +360,10 @@ window.addEventListener('pointerup',e=>{if(!ps)return;const dx=e.clientX-ps.x,dy
   if(Math.max(Math.abs(dx),Math.abs(dy))>24)move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
 document.addEventListener('keydown',e=>{const d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(d){e.preventDefault();if($('gamePage').classList.contains('active'))move(d)}});
 /* ===== Telegram ===== */
-try{if(window.Telegram?.WebApp){const tg=window.Telegram.WebApp;tg.ready();tg.expand();try{tg.setHeaderColor('#101b2c');tg.setBackgroundColor('#0d1524');tg.disableVerticalSwipes?.()}catch(e){}
-  const u=tg.initDataUnsafe?.user;if(u){$('profile').textContent='👤 '+(u.first_name||u.username||'');$('accountInfo').textContent=u.username?'@'+u.username:'Telegram'}}}catch(e){console.warn('Telegram initialization:',e)}
+if(window.Telegram?.WebApp){const tg=window.Telegram.WebApp;tg.ready();tg.expand();try{tg.setHeaderColor('#101b2c');tg.setBackgroundColor('#0d1524');tg.disableVerticalSwipes?.()}catch(e){}
+  const u=tg.initDataUnsafe?.user;if(u){$('profile').textContent='👤 '+(u.first_name||u.username||'');$('accountInfo').textContent=u.username?'@'+u.username:'Telegram'}}
 /* ===== Старт ===== */
-try{tick();setLang(S.set.lang)}catch(e){console.error(e);document.getElementById('homePlay').textContent='Ошибка загрузки';document.getElementById('heroT').textContent='Ошибка игры';document.getElementById('heroP').textContent=String(e);}
+tick();setLang(S.set.lang);connectServer();
 if(S.game){fullRebuild();if(S.game.over){showPage('gamePage');showGameOver()}}
 </script>
 </body>
