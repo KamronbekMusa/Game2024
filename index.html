@@ -146,6 +146,225 @@ const CFG={
   BOOST_PRICE:15,TICKET_PRICE:20,AD_COINS:10,CHEST_SPEED_MS:3600000,CHEST_MIN_SCORE:200,
   CHESTS:[{h:1,min:10,max:25,icon:'📦'},{h:3,min:30,max:70,icon:'🎁'},{h:8,min:90,max:200,icon:'💎'}]
 };
-/* ===== Тексты ===== */
+ /* ===== Тексты ===== */
 const I18N={
-ru:{coins:'Монеты',tickets:'Билеты',best:'Рекорд',ready:'Готовы сыграть?',goal:'Объединяйте числа и достигайте 2048',play:'Играть',resume:'Продолжить',inGame:'Игра идёт · очки: {n}',boosters:'Бустеры',chests:'Сундуки',nextTicket:'Следующий билет',full:'Полный запас',score:'Очки',swipe:'Свайпайте вверх, вниз, влево или вправо',eraseHint:'Нажмите на число, которое нужно удалить',undo:'Отмена',shuffle:'Перемешать',erase:'Удалить число',giveup:'Сдаться',shop:'Магазин',ticketPack:'Билет ×1',price:'Цена',coinsAd:'Монеты за рекламу',coinsAdSub:'Посмотрите видео и получите монеты',starsT:'Монеты за Telegram Stars',starsSub:'Оплата подключается на серверном этапе',upT:'Улучшения бустеров',upSub:'Быстрее восстановление бустеров',go:'Открыть',rating:'Рейтинг TOP 100',ratingShort:'Рейтинг',rAll:'Общий',rMonth:'Месяц',rWeek:'Неделя',rDay:'День',ratingServer:'Глобальный рейтинг появится после подключения сервера.',settings:'Настройки',language:'Язык',sound:'Звук',vibration:'Вибрация',gameData:'Данные игры',account:'Аккаунт',local:'Локальный профиль',home:'Основной',gameOver:'GAME OVER',newGame:'Новая игра',cont:'Продолжить (📺 реклама)',toHome:'На главную',contUsed:'Продолжение использовано',finalScore:'Очки',chestMin:'Сундук даётся от {n} очков',noTicketsT:'Билеты закончились',noTicketsX:'Новую игру можно начать, посмотрев видеорекламу.',watchPlay:'📺 Смотреть рекламу и играть',cancel:'Отмена',noCoins:'Недостаточно монет',bought:'Куплено',stockFull:'Запас уже полный',ticketFull:'Билетов уже максимум',stock:'Запас',level:'Уровень',regen:'Восстановлен
+ru:{coins:'Монеты',tickets:'Билеты',best:'Рекорд',ready:'Готовы сыграть?',goal:'Объединяйте числа и достигайте 2048',play:'Играть',resume:'Продолжить',inGame:'Игра идёт · очки: {n}',boosters:'Бустеры',chests:'Сундуки',nextTicket:'Следующий билет',full:'Полный запас',score:'Очки',swipe:'Свайпайте вверх, вниз, влево или вправо',eraseHint:'Нажмите на число, которое нужно удалить',undo:'Отмена',shuffle:'Перемешать',erase:'Удалить число',giveup:'Сдаться',shop:'Магазин',ticketPack:'Билет ×1',price:'Цена',coinsAd:'Монеты за рекламу',coinsAdSub:'Посмотрите видео и получите монеты',starsT:'Монеты за Telegram Stars',starsSub:'Оплата подключается на серверном этапе',upT:'Улучшения бустеров',upSub:'Быстрее восстановление бустеров',go:'Открыть',rating:'Рейтинг TOP 100',ratingShort:'Рейтинг',rAll:'Общий',rMonth:'Месяц',rWeek:'Неделя',rDay:'День',ratingServer:'Глобальный рейтинг появится после подключения сервера.',settings:'Настройки',language:'Язык',sound:'Звук',vibration:'Вибрация',gameData:'Данные игры',account:'Аккаунт',local:'Локальный профиль',home:'Основной',gameOver:'GAME OVER',newGame:'Новая игра',cont:'Продолжить (📺 реклама)',toHome:'На главную',contUsed:'Продолжение использовано',finalScore:'Очки',chestMin:'Сундук даётся от {n} очков',noTicketsT:'Билеты закончились',noTicketsX:'Новую игру можно начать, посмотрев видеорекламу.',watchPlay:'📺 Смотреть рекламу и играть',cancel:'Отмена',noCoins:'Недостаточно монет',bought:'Куплено',stockFull:'Запас уже полный',ticketFull:'Билетов уже максимум',stock:'Запас',level:'Уровень',regen:'Восстановление',perH:'1 раз в {h} ч',nextIn:'Следующий через',maxLvl:'MAX',chestName:'Сундук {h} ч',chestEmpty:'Пусто',chestReady:'Готов!',chestOpen:'Открыть',chestFull:'Слоты сундуков заполнены. Откройте сундук, чтобы получать новые.',chestGot:'Получен сундук ({h} ч)',chestReward:'Награда',h:'ч',adFail:'Реклама не досмотрена или недоступна',giveupQ:'Сдаться?',giveupX:'Игра завершится с текущим счётом.',yes:'Да',no:'Нет',games:'Игр сыграно',maxTile:'Максимальная плитка',adT:'Демо-реклама',adX:'Здесь будет видео Adsgram',skip:'Закрыть',serverOnly:'Эта функция заработает после подключения сервера.',d_undo:'Возвращает последний ход',d_shuffle:'Случайно переставляет числа',d_erase:'Удаляет выбранное число',noUndo:'Нечего отменять',moreAd:'За рекламу'},
+uz:{coins:'Tangalar',tickets:'Biletlar',best:'Rekord',ready:'O‘ynashga tayyormisiz?',goal:'Sonlarni birlashtirib 2048 ga yeting',play:'O‘ynash',resume:'Davom etish',inGame:'O‘yin davom etmoqda · ochko: {n}',boosters:'Busterlar',chests:'Sandiqlar',nextTicket:'Keyingi bilet',full:'To‘liq',score:'Ochko',swipe:'Yuqoriga, pastga, chapga yoki o‘ngga suring',eraseHint:'O‘chirish uchun sonni bosing',undo:'Bekor qilish',shuffle:'Aralashtirish',erase:'Sonni o‘chirish',giveup:'Taslim bo‘lish',shop:'Do‘kon',ticketPack:'Bilet ×1',price:'Narxi',coinsAd:'Reklama uchun tanga',coinsAdSub:'Video ko‘ring va tanga oling',starsT:'Telegram Stars orqali tanga',starsSub:'To‘lov server bosqichida ulanadi',upT:'Buster yaxshilash',upSub:'Busterlar tezroq tiklanadi',go:'Ochish',rating:'TOP 100 reyting',ratingShort:'Reyting',rAll:'Umumiy',rMonth:'Oy',rWeek:'Hafta',rDay:'Kun',ratingServer:'Global reyting server ulangandan keyin paydo bo‘ladi.',settings:'Sozlamalar',language:'Til',sound:'Ovoz',vibration:'Vibratsiya',gameData:'O‘yin ma’lumotlari',account:'Akkaunt',local:'Lokal profil',home:'Asosiy',gameOver:'GAME OVER',newGame:'Yangi o‘yin',cont:'Davom etish (📺 reklama)',toHome:'Bosh sahifa',contUsed:'Davom etish ishlatilgan',finalScore:'Ochko',chestMin:'Sandiq {n} ochkodan beriladi',noTicketsT:'Biletlar tugadi',noTicketsX:'Yangi o‘yinni video reklama ko‘rib boshlash mumkin.',watchPlay:'📺 Reklama ko‘rib o‘ynash',cancel:'Bekor qilish',noCoins:'Tanga yetarli emas',bought:'Sotib olindi',stockFull:'Zaxira to‘liq',ticketFull:'Biletlar maksimal',stock:'Zaxira',level:'Daraja',regen:'Tiklanish',perH:'{h} soatda 1 marta',nextIn:'Keyingisi',maxLvl:'MAX',chestName:'{h} soatlik sandiq',chestEmpty:'Bo‘sh',chestReady:'Tayyor!',chestOpen:'Ochish',chestFull:'Sandiq joylari to‘lgan. Yangisini olish uchun birini oching.',chestGot:'Sandiq olindi ({h} soat)',chestReward:'Mukofot',h:'soat',adFail:'Reklama ko‘rilmadi yoki mavjud emas',giveupQ:'Taslim bo‘lasizmi?',giveupX:'O‘yin joriy hisob bilan tugaydi.',yes:'Ha',no:'Yo‘q',games:'O‘ynalgan o‘yinlar',maxTile:'Eng katta plitka',adT:'Demo reklama',adX:'Bu yerda Adsgram video bo‘ladi',skip:'Yopish',serverOnly:'Bu funksiya server ulangach ishlaydi.',d_undo:'Oxirgi yurishni qaytaradi',d_shuffle:'Sonlarni tasodifiy joylaydi',d_erase:'Tanlangan sonni o‘chiradi',noUndo:'Qaytariladigan yurish yo‘q',moreAd:'Reklama uchun'},
+en:{coins:'Coins',tickets:'Tickets',best:'Best',ready:'Ready to play?',goal:'Merge numbers and reach 2048',play:'Play',resume:'Resume',inGame:'Game in progress · score: {n}',boosters:'Boosters',chests:'Chests',nextTicket:'Next ticket',full:'Full stock',score:'Score',swipe:'Swipe up, down, left or right',eraseHint:'Tap the tile you want to remove',undo:'Undo',shuffle:'Shuffle',erase:'Remove tile',giveup:'Give up',shop:'Shop',ticketPack:'Ticket ×1',price:'Price',coinsAd:'Coins for an ad',coinsAdSub:'Watch a video and get coins',starsT:'Coins with Telegram Stars',starsSub:'Payments will be connected on the server stage',upT:'Booster upgrades',upSub:'Boosters recharge faster',go:'Open',rating:'TOP 100 Ranking',ratingShort:'Ranking',rAll:'All time',rMonth:'Month',rWeek:'Week',rDay:'Day',ratingServer:'Global ranking will appear after server connection.',settings:'Settings',language:'Language',sound:'Sound',vibration:'Vibration',gameData:'Game data',account:'Account',local:'Local profile',home:'Home',gameOver:'GAME OVER',newGame:'New game',cont:'Continue (📺 ad)',toHome:'Home',contUsed:'Continue already used',finalScore:'Score',chestMin:'A chest is given from {n} points',noTicketsT:'No tickets left',noTicketsX:'You can start a new game by watching a video ad.',watchPlay:'📺 Watch ad and play',cancel:'Cancel',noCoins:'Not enough coins',bought:'Purchased',stockFull:'Stock is already full',ticketFull:'Tickets already at maximum',stock:'Stock',level:'Level',regen:'Recharge',perH:'1 per {h} h',nextIn:'Next in',maxLvl:'MAX',chestName:'{h} h chest',chestEmpty:'Empty',chestReady:'Ready!',chestOpen:'Open',chestFull:'Chest slots are full. Open a chest to receive new ones.',chestGot:'Chest received ({h} h)',chestReward:'Reward',h:'h',adFail:'Ad was not completed or is unavailable',giveupQ:'Give up?',giveupX:'The game will end with the current score.',yes:'Yes',no:'No',games:'Games played',maxTile:'Highest tile',adT:'Demo ad',adX:'Adsgram video will appear here',skip:'Close',serverOnly:'This feature will work after server integration.',d_undo:'Reverts the last move',d_shuffle:'Randomly rearranges tiles',d_erase:'Removes the selected tile',noUndo:'Nothing to undo',moreAd:'For an ad'}
+};
+/* ===== Состояние ===== */
+const KEY='2048-state-v1';
+const fresh=()=>({v:1,coins:50,best:0,tickets:5,ticketNext:0,boosts:{undo:{n:3,l:1,next:0},shuffle:{n:3,l:1,next:0},erase:{n:3,l:1,next:0}},chests:[null,null,null,null],set:{lang:'ru',sound:true,vib:true},stats:{games:0,maxTile:0},game:null});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(fresh(),s)}catch(e){}return fresh()}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ===== Сервер API: Telegram initData билан хавфсиз уланиш ===== */
+const API={online:false,player:null,leaderboards:{},pending:false};
+function telegramInitData(){return window.Telegram?.WebApp?.initData||''}
+async function apiRequest(path,options={}){
+  const initData=telegramInitData();
+  if(!initData)throw new Error('Telegram Mini App ichidan oching');
+  const headers={'Content-Type':'application/json','X-Telegram-Init-Data':initData,...(options.headers||{})};
+  const response=await fetch(CFG.API_BASE+path,{...options,headers});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.message||data.error||('HTTP '+response.status));
+  return data;
+}
+async function connectServer(){
+  if(API.pending||!telegramInitData())return;
+  API.pending=true;
+  try{
+    const data=await apiRequest('/api/me');API.player=data.player;API.online=true;
+    // Ҳозирча сервердан фақат тасдиқланган рекорд/статистикани оламиз.
+    S.best=Math.max(S.best,Number(data.player.bestScore)||0);
+    S.stats.games=Math.max(S.stats.games,Number(data.player.gamesPlayed)||0);
+    S.stats.maxTile=Math.max(S.stats.maxTile,Number(data.player.maxTile)||0);
+    save();renderAll();
+    $('accountInfo').textContent=data.player.username?'@'+data.player.username:data.player.displayName;
+  }catch(error){console.warn('API connection:',error.message);$('accountInfo').textContent='Server: '+error.message;}
+  finally{API.pending=false;}
+}
+async function sendGameResult(game){
+  if(!game||game.sentToServer||!telegramInitData())return;
+  game.sentToServer=true;save();
+  try{
+    const maxTile=Math.max(0,...game.tiles.map(t=>Number(t.v)||0));
+    await apiRequest('/api/game/result',{method:'POST',body:JSON.stringify({gameId:game.gameId,score:game.score,maxTile})});
+    API.online=true;
+  }catch(error){game.sentToServer=false;save();console.warn('Natijani serverga yuborib bo‘lmadi:',error.message);}
+}
+async function loadLeaderboard(){
+  if(!telegramInitData())return;
+  const period=ratingPeriod;
+  try{
+    const data=await apiRequest('/api/leaderboard?period='+period);
+    API.leaderboards[period]=data.entries||[];
+    const box=document.querySelector('#ratingPage .card');
+    if(!box)return;
+    const rows=API.leaderboards[period];
+    box.innerHTML=rows.length?'<div style="display:grid;gap:9px">'+rows.map(r=>`<div class="card-row" style="border-bottom:1px solid #30415b;padding-bottom:8px"><b>#${r.rank} ${escapeHtml(r.display_name||'Player')}</b><strong>${Number(r.score)||0}</strong></div>`).join('')+'</div>':'<div class="empty">Hozircha natijalar yo‘q</div>';
+  }catch(error){console.warn('Leaderboard:',error.message)}
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const $=id=>document.getElementById(id);
+const tr=(k,p)=>{let s=(I18N[S.set.lang]||I18N.ru)[k]??I18N.ru[k]??k;if(p)for(const x in p)s=s.replace('{'+x+'}',p[x]);return s};
+const regenH=l=>25-Math.min(l,CFG.MAX_LVL);
+const regenMs=l=>regenH(l)*3600000;
+const upPrice=l=>20+12*(l-1);
+const pad=n=>String(n).padStart(2,'0');
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}:${pad(m)}:${pad(s%60)}`:`${pad(m)}:${pad(s%60)}`}
+/* ===== Звук и вибрация ===== */
+let ac;
+function beep(f,d=.08,type='sine',v=.12,delay=0){if(!S.set.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function snd(k){const m={move:()=>beep(180,.05,'triangle',.08),merge:()=>{beep(420,.09,'sine',.12);beep(630,.1,'sine',.1,.06)},over:()=>[330,262,196].forEach((f,i)=>beep(f,.2,'sawtooth',.08,i*.15)),chest:()=>[523,659,784,1047].forEach((f,i)=>beep(f,.15,'sine',.12,i*.09)),tap:()=>beep(300,.04,'square',.05)};(m[k]||(()=>{}))()}
+function buzz(k){if(!S.set.vib)return;const h=window.Telegram?.WebApp?.HapticFeedback;try{if(h){k==='err'?h.notificationOccurred('error'):h.impactOccurred(k==='hard'?'medium':'light')}else navigator.vibrate?.(k==='err'?[60,40,60]:k==='hard'?25:10)}catch(e){}}
+/* ===== Таймеры: билеты и бустеры ===== */
+function tick(){const now=Date.now();let ch=false;
+  if(S.tickets<CFG.TICKET_MAX){if(!S.ticketNext)S.ticketNext=now+CFG.TICKET_MS;while(S.tickets<CFG.TICKET_MAX&&now>=S.ticketNext){S.tickets++;S.ticketNext+=CFG.TICKET_MS;ch=true}if(S.tickets>=CFG.TICKET_MAX)S.ticketNext=0}else S.ticketNext=0;
+  for(const k in S.boosts){const b=S.boosts[k],iv=regenMs(b.l);if(b.n<CFG.BOOST_MAX){if(!b.next)b.next=now+iv;while(b.n<CFG.BOOST_MAX&&now>=b.next){b.n++;b.next+=iv;ch=true}if(b.n>=CFG.BOOST_MAX)b.next=0}else b.next=0}
+  if(ch)save();return ch}
+const sig=()=>S.tickets+'|'+Object.values(S.boosts).map(b=>b.n).join(',')+'|'+S.chests.map(c=>c?(Date.now()>=c.readyAt?1:0):'-').join('');
+let lastSig='';
+function updateTimers(){const now=Date.now();document.querySelectorAll('[data-tick]').forEach(el=>{const[k,a]=el.dataset.tick.split(':');let t=0;if(k==='ticket')t=S.ticketNext;else if(k==='boost')t=S.boosts[a].next;else if(k==='chest'){const c=S.chests[a];t=c?c.readyAt:0}
+  if(k==='ticket'&&!t){el.textContent=tr('full');return}el.textContent=t?fmt(t-now):''})}
+setInterval(()=>{tick();const s=sig();if(s!==lastSig){lastSig=s;renderAll()}else updateTimers()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderAll()}});
+/* ===== Реклама (Adsgram) ===== */
+let adCtrl=null;
+function showAd(){return new Promise(res=>{
+  if(window.Adsgram&&CFG.ADSGRAM_BLOCK_ID){try{adCtrl=adCtrl||window.Adsgram.init({blockId:CFG.ADSGRAM_BLOCK_ID});adCtrl.show().then(r=>res(!!(r&&r.done))).catch(()=>res(false))}catch(e){res(false)}return}
+  const o=$('adOv');o.style.display='flex';let n=3;$('adCount').textContent=n;
+  const end=v=>{clearInterval(iv);o.style.display='none';res(v)};
+  const iv=setInterval(()=>{n--;$('adCount').textContent=n;if(n<=0)end(true)},1000);$('adSkip').onclick=()=>end(false)})}
+async function watchAd(){const ok=await showAd();if(!ok)toast(tr('adFail'));return ok}
+/* ===== UI-помощники ===== */
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function modal({title,text='',html='',btns=[]}){$('modalTitle').textContent=title;const t=$('modalText');if(html)t.innerHTML=html;else{t.innerHTML='';const p=document.createElement('p');p.textContent=text;t.appendChild(p)}
+  const a=$('modalActions');a.innerHTML='';btns.forEach(x=>{const b=document.createElement('button');b.textContent=x.l;if(x.cls)b.className=x.cls;if(x.off)b.disabled=true;b.onclick=()=>{closeModal();x.fn&&x.fn()};a.appendChild(b)});$('modal').style.display='flex'}
+const closeModal=()=>$('modal').style.display='none';
+const info=(title,text)=>modal({title,text,btns:[{l:'OK',cls:'primary-btn'}]});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.arg===id))}
+/* ===== Игровая логика ===== */
+const els=new Map();let eraseMode=false;
+const G=()=>S.game;
+function emptyCells(){const g=G(),used=new Set(g.tiles.map(t=>t.r*4+t.c)),e=[];for(let i=0;i<16;i++)if(!used.has(i))e.push(i);return e}
+function spawn(){const g=G(),e=emptyCells();if(!e.length)return;const i=e[Math.random()*e.length|0];g.tiles.push({id:g.nid++,v:Math.random()<.9?2:4,r:i>>2,c:i&3,isNew:true})}
+function canMove(){const g=G();if(g.tiles.length<16)return true;const m={};g.tiles.forEach(t=>m[t.r*4+t.c]=t.v);for(let r=0;r<4;r++)for(let c=0;c<4;c++){const v=m[r*4+c];if((c<3&&m[r*4+c+1]===v)||(r<3&&m[(r+1)*4+c]===v))return true}return false}
+function cls(v){return'tile-in '+(v<=2048?'v'+v:'vbig')+(v>=100000?' d5':v>=1000?' d4':v>=100?' d3':'')}
+function setPos(el,t){el.style.setProperty('--r',t.r);el.style.setProperty('--c',t.c)}
+function fullRebuild(){$('tiles').innerHTML='';els.clear();renderTiles()}
+function renderTiles(){const g=G();if(!g){$('tiles').innerHTML='';els.clear();return}
+  const ids=new Set(g.tiles.map(t=>t.id));
+  for(const[id,el]of els)if(!ids.has(id)&&!el.classList.contains('ghost')){el.remove();els.delete(id)}
+  g.tiles.forEach(t=>{let el=els.get(t.id),inn;
+    if(!el){el=document.createElement('div');el.className='tile';el.dataset.id=t.id;inn=document.createElement('div');el.appendChild(inn);setPos(el,t);$('tiles').appendChild(el);els.set(t.id,el)}else{inn=el.firstChild;setPos(el,t)}
+    const nc=cls(t.v);if(inn.dataset.v!=t.v){inn.className=nc;inn.textContent=t.v;inn.dataset.v=t.v}
+    if(t.isNew){inn.classList.add('new');delete t.isNew}
+    if(t.merged){inn.classList.remove('pop');void inn.offsetWidth;inn.classList.add('pop');delete t.merged}});
+  $('score').textContent=g.score;$('best').textContent=S.best}
+function move(dir){const g=G();if(!g||g.over||eraseMode)return;
+  const[dr,dc]={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]}[dir];
+  const snap={tiles:g.tiles.map(t=>({id:t.id,v:t.v,r:t.r,c:t.c})),score:g.score};
+  const map=Array.from({length:4},()=>Array(4).fill(null));g.tiles.forEach(t=>map[t.r][t.c]=t);
+  const rs=[0,1,2,3],cs=[0,1,2,3];if(dr>0)rs.reverse();if(dc>0)cs.reverse();
+  let moved=false,gain=0,merged=false;const gone=[];
+  for(const r of rs)for(const c of cs){const t=map[r][c];if(!t)continue;let nr=r,nc=c,tgt=null;
+    while(true){const pr=nr+dr,pc=nc+dc;if(pr<0||pr>3||pc<0||pc>3)break;const o=map[pr][pc];if(!o){nr=pr;nc=pc;continue}if(o.v===t.v&&!o.lk)tgt=o;break}
+    if(tgt){map[r][c]=null;gone.push(t);t.r=tgt.r;t.c=tgt.c;tgt.v*=2;tgt.lk=true;tgt.merged=true;gain+=tgt.v;merged=true;moved=true}
+    else if(nr!==r||nc!==c){map[r][c]=null;map[nr][nc]=t;t.r=nr;t.c=nc;moved=true}}
+  if(!moved)return;
+  g.tiles=g.tiles.filter(t=>!gone.includes(t));g.tiles.forEach(t=>delete t.lk);
+  gone.forEach(t=>{const el=els.get(t.id);if(!el)return;el.classList.add('ghost');setPos(el,t);setTimeout(()=>{el.remove();els.delete(t.id)},140)});
+  g.snap=snap;g.score+=gain;if(g.score>S.best)S.best=g.score;
+  spawn();renderTiles();snd(merged?'merge':'move');buzz(merged?'hard':'light');
+  if(!canMove()){g.over=true;save();setTimeout(showGameOver,380)}else save()}
+function useBooster(k){const g=G();if(!g||g.over)return;const b=S.boosts[k];
+  if(k==='erase'&&eraseMode){setErase(false);return}
+  if(b.n<=0){toast(tr('moreAd'));showPage('boostersPage');return}
+  if(k==='undo'){if(!g.snap){toast(tr('noUndo'));return}g.tiles=g.snap.tiles.map(t=>({...t}));g.score=g.snap.score;g.snap=null;spend('undo');fullRebuild()}
+  else if(k==='shuffle'){const cells=[...Array(16).keys()].sort(()=>Math.random()-.5);g.tiles.forEach((t,i)=>{t.r=cells[i]>>2;t.c=cells[i]&3});g.snap=null;spend('shuffle');renderTiles()}
+  else if(k==='erase'){if(!g.tiles.length)return;setErase(true)}
+  save();renderAll()}
+function spend(k){const b=S.boosts[k];b.n--;if(!b.next)b.next=Date.now()+regenMs(b.l)}
+function setErase(on){eraseMode=on;$('boardWrap').classList.toggle('erase-on',on);$('bErase').classList.toggle('on',on);const h=$('hint');h.textContent=tr(on?'eraseHint':'swipe');h.classList.toggle('warn',on)}
+function eraseTile(id){const g=G();if(!g||!eraseMode)return;const i=g.tiles.findIndex(t=>t.id===id);if(i<0)return;g.tiles.splice(i,1);g.snap=null;spend('erase');setErase(false);buzz('hard');snd('tap');renderTiles();save();renderAll()}
+/* ===== Жизненный цикл игры ===== */
+function begin(){S.game={tiles:[],score:0,over:false,cont:false,nid:1,snap:null,gameId:(crypto.randomUUID?crypto.randomUUID():('g'+Date.now()+Math.random().toString(36).slice(2,10)))};spawn();spawn();setErase(false);save();fullRebuild();showPage('gamePage');renderAll()}
+function startNew(){if(S.tickets<=0){modal({title:tr('noTicketsT'),text:tr('noTicketsX'),btns:[{l:tr('watchPlay'),cls:'primary-btn',fn:async()=>{if(await watchAd())begin();else showPage('homePage')}},{l:tr('cancel'),fn:()=>showPage('homePage')}]});return}
+  S.tickets--;if(!S.ticketNext)S.ticketNext=Date.now()+CFG.TICKET_MS;begin()}
+function showGameOver(){const g=G();if(!g)return;g.over=true;save();setErase(false);snd('over');buzz('err');
+  const note=g.score<CFG.CHEST_MIN_SCORE?'<p style="font-size:11px;margin-top:8px">'+tr('chestMin',{n:CFG.CHEST_MIN_SCORE})+'</p>':'';
+  modal({title:tr('gameOver'),html:`<p>${tr('finalScore')}</p><div class="big-num">${g.score}</div>${note}`,btns:[
+    {l:tr('newGame'),cls:'primary-btn',fn:()=>{settleGame();startNew()}},
+    {l:g.cont?tr('contUsed'):tr('cont'),off:g.cont,fn:async()=>{if(await watchAd())applyContinue();else showGameOver()}},
+    {l:tr('toHome'),fn:()=>{settleGame();showPage('homePage');renderAll()}}]})}
+function applyContinue(){const g=G();g.over=false;g.cont=true;g.snap=null;
+  if(!canMove()){const rm=[...g.tiles].sort((a,b)=>a.v-b.v||Math.random()-.5).slice(0,4).map(t=>t.id);g.tiles=g.tiles.filter(t=>!rm.includes(t.id))}
+  save();fullRebuild();renderAll();showPage('gamePage')}
+function settleGame(){const g=G();if(!g)return;sendGameResult(g);S.stats.games++;S.stats.maxTile=Math.max(S.stats.maxTile,...g.tiles.map(t=>t.v),0);
+  if(g.score>=CFG.CHEST_MIN_SCORE){const slot=S.chests.indexOf(null);
+    if(slot<0)toast(tr('chestFull'));
+    else{const tier=g.score<1500?0:g.score<6000?1:2,T=CFG.CHESTS[tier];S.chests[slot]={tier,reward:T.min+Math.floor(Math.random()*(T.max-T.min+1)),readyAt:Date.now()+T.h*3600000};toast(tr('chestGot',{h:T.h}))}}
+  S.game=null;save();els.clear();$('tiles').innerHTML='';renderAll()}
+/* ===== Сундуки, магазин, бустеры ===== */
+function openChest(i){const c=S.chests[i];if(!c||Date.now()<c.readyAt)return;S.coins+=c.reward;S.chests[i]=null;save();snd('chest');buzz('hard');renderAll();
+  modal({title:CFG.CHESTS[c.tier].icon+' '+tr('chestName',{h:CFG.CHESTS[c.tier].h}),html:`<p>${tr('chestReward')}</p><div class="big-num">+${c.reward} 🪙</div>`,btns:[{l:'OK',cls:'primary-btn'}]})}
+async function speedChest(i){const c=S.chests[i];if(!c)return;if(!await watchAd())return;c.readyAt-=CFG.CHEST_SPEED_MS;save();renderAll()}
+function buy(id){if(id==='ticket'){if(S.tickets>=CFG.TICKET_MAX)return toast(tr('ticketFull'));if(S.coins<CFG.TICKET_PRICE)return toast(tr('noCoins'));S.coins-=CFG.TICKET_PRICE;S.tickets++;if(S.tickets>=CFG.TICKET_MAX)S.ticketNext=0}
+  else{const b=S.boosts[id];if(b.n>=CFG.BOOST_MAX)return toast(tr('stockFull'));if(S.coins<CFG.BOOST_PRICE)return toast(tr('noCoins'));S.coins-=CFG.BOOST_PRICE;b.n++;if(b.n>=CFG.BOOST_MAX)b.next=0}
+  save();snd('tap');toast(tr('bought'));renderAll()}
+async function adBoost(id){const b=S.boosts[id];if(b.n>=CFG.BOOST_MAX)return toast(tr('stockFull'));if(!await watchAd())return;b.n++;if(b.n>=CFG.BOOST_MAX)b.next=0;save();renderAll()}
+async function adCoins(){if(!await watchAd())return;S.coins+=CFG.AD_COINS;save();toast('+'+CFG.AD_COINS+' 🪙');renderAll()}
+function upgrade(id){const b=S.boosts[id];if(b.l>=CFG.MAX_LVL)return;const p=upPrice(b.l);if(S.coins<p)return toast(tr('noCoins'));S.coins-=p;b.l++;if(b.next)b.next=Math.min(b.next,Date.now()+regenMs(b.l));save();snd('tap');renderAll()}
+/* ===== Отрисовка ===== */
+const BICON={undo:'↶',shuffle:'🔀',erase:'✖'};
+function renderBoosters(){$('boosterList').innerHTML=['undo','shuffle','erase'].map(id=>{const b=S.boosts[id],max=b.l>=CFG.MAX_LVL;
+  return`<div class="card"><h3>${BICON[id]} ${tr(id)}</h3><p>${tr('d_'+id)}</p><p style="margin-top:6px">${tr('stock')}: <b>${b.n}/${CFG.BOOST_MAX}</b> · ${tr('level')}: <b>${b.l}/${CFG.MAX_LVL}</b></p><p>${tr('regen')}: <b>${tr('perH',{h:regenH(b.l)})}</b>${b.n<CFG.BOOST_MAX?` · ${tr('nextIn')}: <b data-tick="boost:${id}"></b>`:''}</p>
+  <div class="btn-row"><button class="small-btn hi" data-act="adboost" data-arg="${id}">📺 +1</button><button class="small-btn" data-act="buy" data-arg="${id}">${CFG.BOOST_PRICE} 🪙</button><button class="small-btn" data-act="upgrade" data-arg="${id}" ${max?'disabled':''}>${max?tr('maxLvl'):'⬆ '+upPrice(b.l)+' 🪙'}</button></div></div>`}).join('')}
+function renderChests(){const now=Date.now();$('chestGrid').innerHTML=S.chests.map((c,i)=>{if(!c)return`<div class="slot empty"><span class="si">▫️</span><small>${tr('chestEmpty')}</small></div>`;const T=CFG.CHESTS[c.tier];
+  return`<div class="slot"><span class="si">${T.icon}</span><b>${tr('chestName',{h:T.h})}</b>${now>=c.readyAt?`<small class="ok">${tr('chestReady')}</small><button class="small-btn hi" data-act="copen" data-arg="${i}">${tr('chestOpen')}</button>`:`<small data-tick="chest:${i}"></small><button class="small-btn" data-act="cspeed" data-arg="${i}">📺 −1 ${tr('h')}</button>`}</div>`}).join('')}
+let ratingPeriod='all';
+function renderRating(){document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));$('ratingPeriodT').textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod]);if(API.online||telegramInitData())loadLeaderboard()}
+function renderAll(){const g=G(),B=S.boosts;
+  document.querySelectorAll('.w-coins').forEach(e=>e.textContent=S.coins);document.querySelectorAll('.w-tickets').forEach(e=>e.textContent=S.tickets+'/'+CFG.TICKET_MAX);renderRating();
+  $('coins').textContent=S.coins;$('tickets').textContent=S.tickets+'/'+CFG.TICKET_MAX;$('bestHome').textContent=S.best;$('best').textContent=S.best;
+  $('boostSummary').textContent=`${B.undo.n} / ${B.shuffle.n} / ${B.erase.n}`;
+  $('cUndo').textContent=B.undo.n;$('cShuffle').textContent=B.shuffle.n;$('cErase').textContent=B.erase.n;
+  $('heroT').textContent=tr(g?'resume':'ready');$('heroP').textContent=g?tr('inGame',{n:g.score}):tr('goal');$('homePlay').textContent=tr(g?'resume':'play');
+  if(!eraseMode)$('hint').textContent=tr('swipe');
+  $('statsInfo').textContent=`${tr('games')}: ${S.stats.games} · ${tr('best')}: ${S.best} · ${tr('maxTile')}: ${S.stats.maxTile}`;
+  $('sound').checked=S.set.sound;$('vibration').checked=S.set.vib;
+  renderBoosters();renderChests();updateTimers();lastSig=sig()}
+function setLang(v){S.set.lang=v;save();document.documentElement.lang=v;$('lang').value=v;$('langSetting').value=v;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+  $('adT').textContent=tr('adT');$('adX').textContent=tr('adX');$('adSkip').textContent=tr('skip');if(!window.Telegram?.WebApp?.initDataUnsafe?.user)$('accountInfo').textContent=tr('local');renderAll()}
+/* ===== События ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,x=b.dataset.arg;
+  switch(a){
+    case'nav':showPage(x);renderAll();break;
+    case'rtab':ratingPeriod=x;renderRating();break;
+    case'play':{const g=G();if(g&&g.over){showPage('gamePage');showGameOver()}else if(g){showPage('gamePage')}else startNew();break}
+    case'use':useBooster(x);break;
+    case'giveup':if(G()&&!G().over)modal({title:tr('giveupQ'),text:tr('giveupX'),btns:[{l:tr('yes'),cls:'primary-btn',fn:showGameOver},{l:tr('no')}]});break;
+    case'buy':buy(x);break;case'adboost':adBoost(x);break;case'upgrade':upgrade(x);break;case'adcoins':adCoins();break;
+    case'copen':openChest(+x);break;case'cspeed':speedChest(+x);break;
+    case'stars':info('⭐ Telegram Stars',tr('serverOnly'));break;
+  }});
+$('lang').onchange=e=>setLang(e.target.value);$('langSetting').onchange=e=>setLang(e.target.value);
+$('sound').onchange=e=>{S.set.sound=e.target.checked;save();if(S.set.sound)snd('tap')};
+$('vibration').onchange=e=>{S.set.vib=e.target.checked;save();buzz('hard')};
+let ps=null;const bw=$('boardWrap');
+bw.addEventListener('pointerdown',e=>{ps={x:e.clientX,y:e.clientY,t:e.target}});
+bw.addEventListener('pointercancel',()=>ps=null);
+window.addEventListener('pointerup',e=>{if(!ps)return;const dx=e.clientX-ps.x,dy=e.clientY-ps.y,tg=ps.t;ps=null;
+  if(Math.hypot(dx,dy)<12){if(eraseMode){const el=tg.closest&&tg.closest('.tile');if(el)eraseTile(+el.dataset.id)}return}
+  if(Math.max(Math.abs(dx),Math.abs(dy))>24)move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
+document.addEventListener('keydown',e=>{const d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(d){e.preventDefault();if($('gamePage').classList.contains('active'))move(d)}});
+/* ===== Telegram ===== */
+if(window.Telegram?.WebApp){const tg=window.Telegram.WebApp;tg.ready();tg.expand();try{tg.setHeaderColor('#101b2c');tg.setBackgroundColor('#0d1524');tg.disableVerticalSwipes?.()}catch(e){}
+  const u=tg.initDataUnsafe?.user;if(u){$('profile').textContent='👤 '+(u.first_name||u.username||'');$('accountInfo').textContent=u.username?'@'+u.username:'Telegram'}}
+/* ===== Старт ===== */
+tick();setLang(S.set.lang);connectServer();
+if(S.game){fullRebuild();if(S.game.over){showPage('gamePage');showGameOver()}}
+</script>
+</body>
+</html>
