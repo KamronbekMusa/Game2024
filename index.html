@@ -154,7 +154,7 @@ en:{coins:'Coins',tickets:'Tickets',best:'Best',ready:'Ready to play?',goal:'Mer
 };
 /* ===== Состояние ===== */
 const KEY='2048-state-v1';
-const fresh=()=>({v:1,coins:50,best:0,tickets:5,ticketNext:0,boosts:{undo:{n:3,l:1,next:0},shuffle:{n:3,l:1,next:0},erase:{n:3,l:1,next:0}},chests:[null,null,null,null],set:{lang:'ru',sound:true,vib:true},stats:{games:0,maxTile:0},game:null});
+const fresh=()=>({v:1,coins:50,best:0,tickets:5,ticketNext:0,boosts:{undo:{n:3,l:1,next:0},shuffle:{n:3,l:1,next:0},erase:{n:3,l:1,next:0}},chests:[null,null,null,null],set:{lang:'ru',sound:true,vib:true},stats:{games:0,maxTile:0},game:null,results:[]});
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(fresh(),s)}catch(e){}return fresh()}
 let S=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -167,7 +167,7 @@ async function apiRequest(path,options={}){
   const headers={'Content-Type':'application/json','X-Telegram-Init-Data':initData,...(options.headers||{})};
   const response=await fetch(CFG.API_BASE+path,{...options,headers});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.message||data.error||('HTTP '+response.status));
+  if(!response.ok){const err=new Error(data.message||data.error||('HTTP '+response.status));err.status=response.status;throw err}
   return data;
 }
 async function connectServer(){
@@ -180,19 +180,31 @@ async function connectServer(){
     S.stats.games=Math.max(S.stats.games,Number(data.player.gamesPlayed)||0);
     S.stats.maxTile=Math.max(S.stats.maxTile,Number(data.player.maxTile)||0);
     save();renderAll();
-    $('accountInfo').textContent=data.player.username?'@'+data.player.username:data.player.displayName;
+    flushResults();$('accountInfo').textContent=data.player.username?'@'+data.player.username:data.player.displayName;
   }catch(error){console.warn('API connection:',error.message);$('accountInfo').textContent='Server: '+error.message;}
   finally{API.pending=false;}
 }
-async function sendGameResult(game){
-  if(!game||game.sentToServer||!telegramInitData())return;
-  game.sentToServer=true;save();
-  try{
-    const maxTile=Math.max(0,...game.tiles.map(t=>Number(t.v)||0));
-    await apiRequest('/api/game/result',{method:'POST',body:JSON.stringify({gameId:game.gameId,score:game.score,maxTile})});
-    API.online=true;
-  }catch(error){game.sentToServer=false;save();console.warn('Natijani serverga yuborib bo‘lmadi:',error.message);}
-}
+/* Партия натижаси avval навбатга (localStorage) тушади ва сервер қабул қилмагунча қайта юборилади.
+   gameId бир хил бўлгани учун сервер уни икки марта ёзмайди (idempotent). */
+function sendGameResult(game){
+  if(game&&game.gameId&&!S.results.some(r=>r.gameId===game.gameId)){
+    S.results.push({gameId:game.gameId,score:game.score,maxTile:Math.max(0,...game.tiles.map(t=>Number(t.v)||0))});save()}
+  flushResults()}
+let flushing=false;
+async function flushResults(){
+  if(flushing||!S.results.length||!telegramInitData())return;
+  flushing=true;
+try{
+    while(S.results.length){
+      const r=S.results[0];
+      try{await apiRequest('/api/game/result',{method:'POST',body:JSON.stringify(r)})}
+      catch(error){
+        // 400/409/422: сервер бу натижани қабул қилмайди ёки аллақачон ёзилган — қайта уриниш фойда бермайди
+        if(![400,409,422].includes(error.status)){console.warn('Natija yuborilmadi, keyinroq qayta uriniladi:',error.message);return}
+        console.warn('Natija serverda rad etildi:',error.message)}
+      S.results.shift();save()}
+    API.online=true}
+  finally{flushing=false}}
 async function loadLeaderboard(){
   if(!telegramInitData())return;
   const period=ratingPeriod;
@@ -228,24 +240,28 @@ let lastSig='';
 function updateTimers(){const now=Date.now();document.querySelectorAll('[data-tick]').forEach(el=>{const[k,a]=el.dataset.tick.split(':');let t=0;if(k==='ticket')t=S.ticketNext;else if(k==='boost')t=S.boosts[a].next;else if(k==='chest'){const c=S.chests[a];t=c?c.readyAt:0}
   if(k==='ticket'&&!t){el.textContent=tr('full');return}el.textContent=t?fmt(t-now):''})}
 setInterval(()=>{tick();const s=sig();if(s!==lastSig){lastSig=s;renderAll()}else updateTimers()},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderAll()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderAll();flushResults()}});
+window.addEventListener('online',flushResults);setInterval(flushResults,30000);
 /* ===== Реклама (Adsgram) ===== */
 let adCtrl=null;
-let adReported=false;
-function adProblem(why){adReported=true;console.warn('Adsgram:',why);toast(tr('adFail')+(why?' — '+why:''),6000)}
+function adProblem(why){console.warn('Adsgram:',why)}
 function showAd(){return new Promise(res=>{
   if(CFG.ADSGRAM_BLOCK_ID){
-    if(!window.Adsgram){adProblem('Adsgram SDK yuklanmadi (sad.adsgram.ai)');res(false);return}
-    try{adCtrl=adCtrl||window.Adsgram.init({blockId:String(CFG.ADSGRAM_BLOCK_ID)});
-      adCtrl.show().then(r=>res(!!(r&&r.done))).catch(r=>{if(r&&r.error)adProblem((r.state?r.state+': ':'')+(r.description||'error'));res(false)})}
+    if(!window.Telegram?.WebApp?.initData){adProblem('Telegram ichida ochilmagan');res(false);return}
+    if(!window.Adsgram){adProblem('SDK yuklanmadi (sad.adsgram.ai)');res(false);return}
+    try{
+      if(!adCtrl){adCtrl=window.Adsgram.init({blockId:String(CFG.ADSGRAM_BLOCK_ID)});
+        // Bu uch hodisaga o‘zimiz javob beramiz, shunda SDK o‘zining "tasdiqlang" oynasini (alert) chiqarmaydi
+        ['onBannerNotFound','onNonStopShow','onTooLongSession'].forEach(ev=>{try{adCtrl.addEventListener(ev,()=>adProblem(ev))}catch(e){}})}
+      adCtrl.show().then(r=>res(!!(r&&r.done))).catch(r=>{if(r&&r.error)adProblem((r.state||'')+': '+(r.description||'error'));res(false)})}
     catch(e){adProblem(e&&e.message||String(e));res(false)}
     return}
   const o=$('adOv');o.style.display='flex';let n=3;$('adCount').textContent=n;
   const end=v=>{clearInterval(iv);o.style.display='none';res(v)};
   const iv=setInterval(()=>{n--;$('adCount').textContent=n;if(n<=0)end(true)},1000);$('adSkip').onclick=()=>end(false)})}
-async function watchAd(){adReported=false;const ok=await showAd();if(!ok&&!adReported)toast(tr('adFail'));return ok}
+async function watchAd(){const ok=await showAd();if(!ok)toast(tr('adFail'));return ok}
 /* ===== UI-помощники ===== */
-let toastT;function toast(m,ms=2200){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
 function modal({title,text='',html='',btns=[]}){$('modalTitle').textContent=title;const t=$('modalText');if(html)t.innerHTML=html;else{t.innerHTML='';const p=document.createElement('p');p.textContent=text;t.appendChild(p)}
   const a=$('modalActions');a.innerHTML='';btns.forEach(x=>{const b=document.createElement('button');b.textContent=x.l;if(x.cls)b.className=x.cls;if(x.off)b.disabled=true;b.onclick=()=>{closeModal();x.fn&&x.fn()};a.appendChild(b)});$('modal').style.display='flex'}
 const closeModal=()=>$('modal').style.display='none';
