@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>2048 — Telegram Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script async src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d1524;--panel:#172438;--line:#30415b;--muted:#9aabc2;--text:#f6f8fc;--accent:#8b5cf6;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overscroll-behavior:none}
+button,select{font:inherit}button{border:0;color:inherit;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.45;pointer-events:none}
+body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d1524 78%)}
+.app{height:100dvh;min-height:100svh;width:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:calc(10px + var(--safe-t)) 14px calc(78px + var(--safe-b));overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 10px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a78bfa,#6d4ce5);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 7px 20px #704ee855}
+.brand h1{font-size:20px;line-height:1;margin:0;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:4px}
+.top-right{display:flex;align-items:center;gap:8px}.pill{background:#1b2a40;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:#e7edf8;color-scheme:dark}
+.page{display:none;min-height:0;flex:1;overflow:auto;padding:0 1px 12px;scrollbar-width:none}.page.active{display:flex;flex-direction:column}.page::-webkit-scrollbar{display:none}
+.wallet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;flex-shrink:0}
+.wallet-card{background:linear-gradient(145deg,#1c2b42,#152237);border:1px solid var(--line);border-radius:15px;padding:10px 8px;text-align:center;min-width:0}
+.wallet-card .ico{font-size:17px}.wallet-card strong{display:block;font-size:18px;margin-top:3px}.wallet-card small{color:var(--muted);font-size:10px}
+.hero{background:linear-gradient(135deg,#322c60,#222b4b 60%,#1a2940);border:1px solid #544b83;border-radius:20px;padding:16px;margin-bottom:12px;flex-shrink:0}
+.hero-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero h2{font-size:19px;margin:0 0 5px}.hero p{margin:0;color:#c4c9e0;font-size:12px}
+.play{background:linear-gradient(135deg,#a78bfa,#7652e8);padding:12px 18px;border-radius:14px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px #7652e855}
+.section-title{font-size:14px;font-weight:800;margin:6px 2px 9px;flex-shrink:0}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;flex-shrink:0}
+.quick{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;text-align:left;min-height:70px}.quick strong{display:block;font-size:13px;margin:4px 0}.quick small{color:var(--muted);font-size:11px}.quick .qico{font-size:18px}
+.chest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;flex-shrink:0}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:128px;justify-content:center}
+.slot.empty{opacity:.55;border-style:dashed}.slot .si{font-size:28px}.slot b{font-size:12px}.slot small{color:var(--muted);font-size:11px}.slot small.ok{color:#86efac;font-weight:800}
+.game-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 8px;flex-shrink:0}.game-head h2{font-size:17px;margin:0}
+.score-row{display:flex;gap:7px}.scorebox{background:#1b2a40;border:1px solid var(--line);border-radius:11px;padding:6px 10px;text-align:center;min-width:68px}.scorebox small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase}.scorebox b{font-size:17px}
+.board-wrap{width:min(100%,46svh,440px);margin:auto;flex-shrink:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.board{--gap:7px;position:relative;width:100%;aspect-ratio:1;background:#26364c;border:1px solid #3c506c;border-radius:17px;padding:8px;box-shadow:0 15px 34px #0005;container-type:inline-size}
+.bg{position:absolute;inset:8px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:var(--gap)}.bg i{background:#34465f;border-radius:10px}
+.tiles{position:absolute;inset:8px}
+.tile{position:absolute;left:0;top:0;width:calc((100% - 3*var(--gap))/4);height:calc((100% - 3*var(--gap))/4);--r:0;--c:0;transform:translate(calc(var(--c)*(100% + var(--gap))),calc(var(--r)*(100% + var(--gap))));transition:transform .12s ease-out;z-index:2}
+.tile.ghost{z-index:1}
+.tile-in{width:100%;height:100%;border-radius:10px;display:grid;place-items:center;font-weight:900;color:#182337;font-size:clamp(20px,7vw,34px);font-size:9.5cqw}
+.tile-in.d3{font-size:clamp(18px,6vw,29px);font-size:7.6cqw}.tile-in.d4{font-size:clamp(15px,5vw,24px);font-size:6.3cqw}.tile-in.d5{font-size:5cqw}
+.tile-in.new{animation:appear .16s .1s ease-out backwards}.tile-in.pop{animation:pop .2s ease-out}
+@keyframes appear{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.v2{background:#e8edf7}.v4{background:#cbdaf4}.v8{background:#9dd9e7}.v16{background:#6ed4bc}.v32{background:#83dc91}.v64{background:#c4e66b}.v128{background:#f5d66b}.v256{background:#f5bd58}.v512{background:#f39a57}.v1024{background:#eb774b;color:#fff}.v2048{background:#a879ed;color:#fff}.vbig{background:#7046c7;color:#fff}
+.erase-on .tile-in{outline:2px solid #fb7185;outline-offset:-2px}
+.game-hint{text-align:center;color:var(--muted);font-size:11px;margin:8px 0;min-height:14px;flex-shrink:0}.game-hint.warn{color:#fda4af;font-weight:700}
+.boost-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex-shrink:0}
+.boost{background:#1a2940;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px}.boost b{display:block;font-size:16px;margin-bottom:3px}.boost small{color:var(--muted)}.boost.on{background:#5b2a3b;border-color:#fb7185}
+.giveup{margin-top:8px;width:100%;background:#4a2938;border:1px solid #704056;border-radius:12px;padding:11px;font-size:12px;font-weight:750;flex-shrink:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;flex-shrink:0}.card-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h3{font-size:14px;margin:0 0 4px}.card p{font-size:11px;color:var(--muted);margin:0 0 3px;line-height:1.4}.card p b{color:var(--text)}
+.small-btn{background:#344762;border-radius:10px;padding:8px 11px;font-size:11px;font-weight:800;white-space:nowrap}.btn-row{display:flex;gap:7px;margin-top:10px}.btn-row .small-btn{flex:1}.small-btn.hi{background:#5842a0}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:28px 12px}
+.tabs{display:flex;gap:6px;margin:2px 0 12px}.tab{flex:1;background:#1a2940;border:1px solid var(--line);border-radius:10px;padding:9px 4px;font-size:11px}.tab.active{background:#5842a0;border-color:#8b72d7}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2c3c54;font-size:13px}.setting-row:last-child{border:0}.setting-row select{background:#293b55;color:#fff;border:1px solid var(--line);border-radius:9px;padding:7px}.setting-row input{width:20px;height:20px;accent-color:var(--accent)}
+.wallet-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;margin:0 0 10px;padding:2px 0 6px;background:#0f1a2b;flex-shrink:0}.wallet-bar span{flex:1;background:linear-gradient(145deg,#1c2b42,#152237);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;text-align:center}.wallet-bar b{font-size:16px}
+.muted{color:var(--muted)}.notice{font-size:10px;color:#91a1b7;text-align:center;margin:9px 0 0}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;padding:7px 8px calc(7px + var(--safe-b));background:#101b2cF2;border-top:1px solid #2c3d56;display:grid;grid-template-columns:repeat(5,1fr);backdrop-filter:blur(16px)}
+.nav-btn{background:transparent;color:#8fa0b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 1px;font-size:9px;font-weight:700;min-width:0}.nav-btn .nav-ico{font-size:19px;line-height:1.2}.nav-btn.active{color:#c4b5fd}.nav-btn.active .nav-ico{filter:drop-shadow(0 0 5px #9b7cff)}
+.modal-back,.ad-ov{position:fixed;z-index:30;inset:0;background:#050a13d9;display:none;align-items:center;justify-content:center;padding:20px}.ad-ov{z-index:40;flex-direction:column;gap:14px;text-align:center}
+.modal{width:min(100%,340px);background:#1c2a40;border:1px solid #455875;border-radius:19px;padding:22px;text-align:center;box-shadow:0 20px 60px #0008}.modal h2{margin:0 0 8px;font-size:22px}.modal p{color:#b7c4d7;font-size:13px;line-height:1.5;margin:0}
+.modal .big-num{font-size:34px;font-weight:900;color:#f5c66b;margin:6px 0}
+.modal-actions{display:grid;gap:8px;margin-top:15px}.modal-actions button{border-radius:12px;padding:12px;font-weight:800;background:#344761}.modal-actions .primary-btn{background:var(--accent)}
+.ad-ov b{font-size:56px}.ad-ov button{background:#344761;border-radius:12px;padding:10px 18px}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%);background:#243650;border:1px solid #4a6285;color:#fff;font-size:12px;padding:10px 14px;border-radius:12px;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(min-width:520px){.app{padding-left:20px;padding-right:20px}}
+@media(max-height:690px){.app{padding-top:calc(5px + var(--safe-t));padding-bottom:calc(72px + var(--safe-b))}.top{padding-bottom:6px}.wallet{margin-bottom:8px}.wallet-card{padding:7px}.hero{padding:11px;margin-bottom:8px}.game-hint{margin:4px 0}.board-wrap{width:min(100%,42svh,420px)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand"><div class="logo">2048</div><div><h1>2048</h1><small>PUZZLE ARENA</small></div></div><div class="top-right"><span class="pill" id="profile">👤</span><select class="pill" id="lang" aria-label="Language"><option value="ru">RU</option><option value="uz">UZ</option><option value="en">EN</option></select></div></header>
+
+  <section class="page active" id="homePage">
+    <div class="wallet"><div class="wallet-card"><span class="ico">🪙</span><strong id="coins">50</strong><small data-i="coins"></small></div><div class="wallet-card"><span class="ico">🎟️</span><strong id="tickets">5/5</strong><small data-i="tickets"></small></div><div class="wallet-card"><span class="ico">🏆</span><strong id="bestHome">0</strong><small data-i="best"></small></div></div>
+    <div class="hero"><div class="hero-row"><div><h2 id="heroT"></h2><p id="heroP"></p></div><button class="play" id="homePlay" data-act="play"></button></div></div>
+    <div class="quick-grid">
+      <button class="quick" data-act="nav" data-arg="boostersPage"><span class="qico">⚡</span><strong data-i="boosters"></strong><small id="boostSummary"></small></button>
+      <div class="quick"><span class="qico">⏱️</span><strong data-i="nextTicket"></strong><small data-tick="ticket"></small></div>
+    </div>
+    <div class="section-title" style="margin-top:14px" data-i="chests"></div>
+    <div class="chest-grid" id="chestGrid"></div>
+  </section>
+
+  <section class="page" id="gamePage">
+    <div class="game-head"><h2>2048</h2><div class="score-row"><div class="scorebox"><small data-i="score"></small><b id="score">0</b></div><div class="scorebox"><small data-i="best"></small><b id="best">0</b></div></div></div>
+    <div class="board-wrap" id="boardWrap"><div class="board" id="board"><div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tiles" id="tiles"></div></div></div>
+    <p class="game-hint" id="hint"></p>
+    <div class="boost-row">
+      <button class="boost" id="bUndo" data-act="use" data-arg="undo"><b>↶</b><span data-i="undo"></span><small id="cUndo">3</small></button>
+      <button class="boost" id="bShuffle" data-act="use" data-arg="shuffle"><b>🔀</b><span data-i="shuffle"></span><small id="cShuffle">3</small></button>
+      <button class="boost" id="bErase" data-act="use" data-arg="erase"><b>✖</b><span data-i="erase"></span><small id="cErase">3</small></button>
+    </div>
+    <button class="giveup" data-act="giveup" data-i="giveup"></button>
+  </section>
+
+  <section class="page" id="shopPage">
+    <div class="wallet-bar"><span>🪙 <b class="w-coins">0</b></span><span>🎟️ <b class="w-tickets">0</b></span></div>
+    <div class="section-title" data-i="shop"></div>
+    <div class="card"><div class="card-row"><div><h3>🎟️ <span data-i="ticketPack"></span></h3><p><span data-i="price"></span>: 20 🪙</p></div><button class="small-btn" data-act="buy" data-arg="ticket">20 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>↶ <span data-i="undo"></span></h3><p><span data-i="price"></span>: 15 🪙</p></div><button class="small-btn" data-act="buy" data-arg="undo">15 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>🔀 <span data-i="shuffle"></span></h3><p><span data-i="price"></span>: 15 🪙</p></div><button class="small-btn" data-act="buy" data-arg="shuffle">15 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>✖ <span data-i="erase"></span></h3><p><span data-i="price"></span>: 15 🪙</p></div><button class="small-btn" data-act="buy" data-arg="erase">15 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>⬆️ <span data-i="upT"></span></h3><p data-i="upSub"></p></div><button class="small-btn" data-act="nav" data-arg="boostersPage" data-i="go"></button></div></div>
+    <div class="card"><div class="card-row"><div><h3>📺 <span data-i="coinsAd"></span></h3><p data-i="coinsAdSub"></p></div><button class="small-btn hi" data-act="adcoins">📺 +10 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>⭐ <span data-i="starsT"></span></h3><p data-i="starsSub"></p></div><button class="small-btn" data-act="stars">⭐ XTR</button></div></div>
+  </section>
+
+  <section class="page" id="boostersPage"><div class="wallet-bar"><span>🪙 <b class="w-coins">0</b></span><span>🎟️ <b class="w-tickets">0</b></span></div><div class="section-title" data-i="boosters"></div><div id="boosterList"></div></section>
+
+  <section class="page" id="ratingPage"><div class="section-title" data-i="rating"></div><div class="tabs" id="ratingTabs"><button class="tab active" data-act="rtab" data-arg="all" data-i="rAll"></button><button class="tab" data-act="rtab" data-arg="month" data-i="rMonth"></button><button class="tab" data-act="rtab" data-arg="week" data-i="rWeek"></button><button class="tab" data-act="rtab" data-arg="day" data-i="rDay"></button></div><div class="card"><div class="empty">🏆<br><br><b id="ratingPeriodT" style="color:#f6f8fc"></b><br><br><span data-i="ratingServer"></span></div></div></section>
+
+  <section class="page" id="settingsPage"><div class="section-title" data-i="settings"></div>
+    <div class="card">
+      <div class="setting-row"><span data-i="language"></span><select id="langSetting"><option value="ru">Русский</option><option value="uz">O‘zbekcha</option><option value="en">English</option></select></div>
+      <div class="setting-row"><span data-i="sound"></span><input type="checkbox" id="sound"></div>
+      <div class="setting-row"><span data-i="vibration"></span><input type="checkbox" id="vibration"></div>
+    </div>
+    <div class="card"><h3 data-i="gameData"></h3><p id="statsInfo"></p></div>
+    <div class="card"><div class="setting-row" style="padding:0"><span data-i="account"></span><span class="muted" id="accountInfo"></span></div></div>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn" data-act="nav" data-arg="shopPage"><span class="nav-ico">🛒</span><span data-i="shop"></span></button>
+  <button class="nav-btn" data-act="nav" data-arg="boostersPage"><span class="nav-ico">⚡</span><span data-i="boosters"></span></button>
+  <button class="nav-btn active" data-act="nav" data-arg="homePage"><span class="nav-ico">🏠</span><span data-i="home"></span></button>
+  <button class="nav-btn" data-act="nav" data-arg="ratingPage"><span class="nav-ico">🏆</span><span data-i="ratingShort"></span></button>
+  <button class="nav-btn" data-act="nav" data-arg="settingsPage"><span class="nav-ico">⚙️</span><span data-i="settings"></span></button>
+</nav>
+
+<div class="modal-back" id="modal"><div class="modal"><h2 id="modalTitle"></h2><div id="modalText"></div><div class="modal-actions" id="modalActions"></div></div></div>
+<div class="ad-ov" id="adOv"><div id="adT" style="font-size:15px;font-weight:800"></div><b id="adCount">3</b><div id="adX" style="color:#9aabc2;font-size:12px"></div><button id="adSkip"></button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Конфигурация ===== */
+const CFG={
+  API_BASE:'https://game2024-3jff.onrender.com', // Render сервери
+  ADSGRAM_BLOCK_ID:'66628',            // <-- сюда вставьте Block ID из Adsgram. Пока пусто = демо-реклама (3 сек)
+  TICKET_MS:30*60000,TICKET_MAX:5,BOOST_MAX:3,
+  MAX_LVL:24,                     // макс. уровень бустера; восстановление = (25 - уровень) ч: 24 ч -> 1 ч
+                                  // цена улучшения: 20 + 12 * (уровень - 1) монет
+  BOOST_PRICE:15,TICKET_PRICE:20,AD_COINS:10,CHEST_SPEED_MS:3600000,CHEST_MIN_SCORE:200,
+  CHESTS:[{h:1,min:10,max:25,icon:'📦'},{h:3,min:30,max:70,icon:'🎁'},{h:8,min:90,max:200,icon:'💎'}]
+};
+ /* ===== Тексты ===== */
+const I18N={
+ru:{coins:'Монеты',tickets:'Билеты',best:'Рекорд',ready:'Готовы сыграть?',goal:'Объединяйте числа и достигайте 2048',play:'Играть',resume:'Продолжить',inGame:'Игра идёт · очки: {n}',boosters:'Бустеры',chests:'Сундуки',nextTicket:'Следующий билет',full:'Полный запас',score:'Очки',swipe:'Свайпайте вверх, вниз, влево или вправо',eraseHint:'Нажмите на число, которое нужно удалить',undo:'Отмена',shuffle:'Перемешать',erase:'Удалить число',giveup:'Сдаться',shop:'Магазин',ticketPack:'Билет ×1',price:'Цена',coinsAd:'Монеты за рекламу',coinsAdSub:'Посмотрите видео и получите монеты',starsT:'Монеты за Telegram Stars',starsSub:'Оплата подключается на серверном этапе',upT:'Улучшения бустеров',upSub:'Быстрее восстановление бустеров',go:'Открыть',rating:'Рейтинг TOP 100',ratingShort:'Рейтинг',rAll:'Общий',rMonth:'Месяц',rWeek:'Неделя',rDay:'День',ratingServer:'Глобальный рейтинг появится после подключения сервера.',settings:'Настройки',language:'Язык',sound:'Звук',vibration:'Вибрация',gameData:'Данные игры',account:'Аккаунт',local:'Локальный профиль',home:'Основной',gameOver:'GAME OVER',newGame:'Новая игра',cont:'Продолжить (📺 реклама)',toHome:'На главную',contUsed:'Продолжение использовано',finalScore:'Очки',chestMin:'Сундук даётся от {n} очков',noTicketsT:'Билеты закончились',noTicketsX:'Новую игру можно начать, посмотрев видеорекламу.',watchPlay:'📺 Смотреть рекламу и играть',cancel:'Отмена',noCoins:'Недостаточно монет',bought:'Куплено',stockFull:'Запас уже полный',ticketFull:'Билетов уже максимум',stock:'Запас',level:'Уровень',regen:'Восстановление',perH:'1 раз в {h} ч',nextIn:'Следующий через',maxLvl:'MAX',chestName:'Сундук {h} ч',chestEmpty:'Пусто',chestReady:'Готов!',chestOpen:'Открыть',chestFull:'Слоты сундуков заполнены. Откройте сундук, чтобы получать новые.',chestGot:'Получен сундук ({h} ч)',chestReward:'Награда',h:'ч',adFail:'Реклама не досмотрена или недоступна',giveupQ:'Сдаться?',giveupX:'Игра завершится с текущим счётом.',yes:'Да',no:'Нет',games:'Игр сыграно',maxTile:'Максимальная плитка',adT:'Демо-реклама',adX:'Здесь будет видео Adsgram',skip:'Закрыть',serverOnly:'Эта функция заработает после подключения сервера.',d_undo:'Возвращает последний ход',d_shuffle:'Случайно переставляет числа',d_erase:'Удаляет выбранное число',noUndo:'Нечего отменять',moreAd:'За рекламу'},
+uz:{coins:'Tangalar',tickets:'Biletlar',best:'Rekord',ready:'O‘ynashga tayyormisiz?',goal:'Sonlarni birlashtirib 2048 ga yeting',play:'O‘ynash',resume:'Davom etish',inGame:'O‘yin davom etmoqda · ochko: {n}',boosters:'Busterlar',chests:'Sandiqlar',nextTicket:'Keyingi bilet',full:'To‘liq',score:'Ochko',swipe:'Yuqoriga, pastga, chapga yoki o‘ngga suring',eraseHint:'O‘chirish uchun sonni bosing',undo:'Bekor qilish',shuffle:'Aralashtirish',erase:'Sonni o‘chirish',giveup:'Taslim bo‘lish',shop:'Do‘kon',ticketPack:'Bilet ×1',price:'Narxi',coinsAd:'Reklama uchun tanga',coinsAdSub:'Video ko‘ring va tanga oling',starsT:'Telegram Stars orqali tanga',starsSub:'To‘lov server bosqichida ulanadi',upT:'Buster yaxshilash',upSub:'Busterlar tezroq tiklanadi',go:'Ochish',rating:'TOP 100 reyting',ratingShort:'Reyting',rAll:'Umumiy',rMonth:'Oy',rWeek:'Hafta',rDay:'Kun',ratingServer:'Global reyting server ulangandan keyin paydo bo‘ladi.',settings:'Sozlamalar',language:'Til',sound:'Ovoz',vibration:'Vibratsiya',gameData:'O‘yin ma’lumotlari',account:'Akkaunt',local:'Lokal profil',home:'Asosiy',gameOver:'GAME OVER',newGame:'Yangi o‘yin',cont:'Davom etish (📺 reklama)',toHome:'Bosh sahifa',contUsed:'Davom etish ishlatilgan',finalScore:'Ochko',chestMin:'Sandiq {n} ochkodan beriladi',noTicketsT:'Biletlar tugadi',noTicketsX:'Yangi o‘yinni video reklama ko‘rib boshlash mumkin.',watchPlay:'📺 Reklama ko‘rib o‘ynash',cancel:'Bekor qilish',noCoins:'Tanga yetarli emas',bought:'Sotib olindi',stockFull:'Zaxira to‘liq',ticketFull:'Biletlar maksimal',stock:'Zaxira',level:'Daraja',regen:'Tiklanish',perH:'{h} soatda 1 marta',nextIn:'Keyingisi',maxLvl:'MAX',chestName:'{h} soatlik sandiq',chestEmpty:'Bo‘sh',chestReady:'Tayyor!',chestOpen:'Ochish',chestFull:'Sandiq joylari to‘lgan. Yangisini olish uchun birini oching.',chestGot:'Sandiq olindi ({h} soat)',chestReward:'Mukofot',h:'soat',adFail:'Reklama ko‘rilmadi yoki mavjud emas',giveupQ:'Taslim bo‘lasizmi?',giveupX:'O‘yin joriy hisob bilan tugaydi.',yes:'Ha',no:'Yo‘q',games:'O‘ynalgan o‘yinlar',maxTile:'Eng katta plitka',adT:'Demo reklama',adX:'Bu yerda Adsgram video bo‘ladi',skip:'Yopish',serverOnly:'Bu funksiya server ulangach ishlaydi.',d_undo:'Oxirgi yurishni qaytaradi',d_shuffle:'Sonlarni tasodifiy joylaydi',d_erase:'Tanlangan sonni o‘chiradi',noUndo:'Qaytariladigan yurish yo‘q',moreAd:'Reklama uchun'},
+en:{coins:'Coins',tickets:'Tickets',best:'Best',ready:'Ready to play?',goal:'Merge numbers and reach 2048',play:'Play',resume:'Resume',inGame:'Game in progress · score: {n}',boosters:'Boosters',chests:'Chests',nextTicket:'Next ticket',full:'Full stock',score:'Score',swipe:'Swipe up, down, left or right',eraseHint:'Tap the tile you want to remove',undo:'Undo',shuffle:'Shuffle',erase:'Remove tile',giveup:'Give up',shop:'Shop',ticketPack:'Ticket ×1',price:'Price',coinsAd:'Coins for an ad',coinsAdSub:'Watch a video and get coins',starsT:'Coins with Telegram Stars',starsSub:'Payments will be connected on the server stage',upT:'Booster upgrades',upSub:'Boosters recharge faster',go:'Open',rating:'TOP 100 Ranking',ratingShort:'Ranking',rAll:'All time',rMonth:'Month',rWeek:'Week',rDay:'Day',ratingServer:'Global ranking will appear after server connection.',settings:'Settings',language:'Language',sound:'Sound',vibration:'Vibration',gameData:'Game data',account:'Account',local:'Local profile',home:'Home',gameOver:'GAME OVER',newGame:'New game',cont:'Continue (📺 ad)',toHome:'Home',contUsed:'Continue already used',finalScore:'Score',chestMin:'A chest is given from {n} points',noTicketsT:'No tickets left',noTicketsX:'You can start a new game by watching a video ad.',watchPlay:'📺 Watch ad and play',cancel:'Cancel',noCoins:'Not enough coins',bought:'Purchased',stockFull:'Stock is already full',ticketFull:'Tickets already at maximum',stock:'Stock',level:'Level',regen:'Recharge',perH:'1 per {h} h',nextIn:'Next in',maxLvl:'MAX',chestName:'{h} h chest',chestEmpty:'Empty',chestReady:'Ready!',chestOpen:'Open',chestFull:'Chest slots are full. Open a chest to receive new ones.',chestGot:'Chest received ({h} h)',chestReward:'Reward',h:'h',adFail:'Ad was not completed or is unavailable',giveupQ:'Give up?',giveupX:'The game will end with the current score.',yes:'Yes',no:'No',games:'Games played',maxTile:'Highest tile',adT:'Demo ad',adX:'Adsgram video will appear here',skip:'Close',serverOnly:'This feature will work after server integration.',d_undo:'Reverts the last move',d_shuffle:'Randomly rearranges tiles',d_erase:'Removes the selected tile',noUndo:'Nothing to undo',moreAd:'For an ad'}
+};
+/* ===== Состояние ===== */
+const KEY='2048-state-v1';
+const fresh=()=>({v:1,coins:50,best:0,tickets:5,ticketNext:0,boosts:{undo:{n:3,l:1,next:0},shuffle:{n:3,l:1,next:0},erase:{n:3,l:1,next:0}},chests:[null,null,null,null],set:{lang:'ru',sound:true,vib:true},stats:{games:0,maxTile:0},game:null});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(fresh(),s)}catch(e){}return fresh()}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ===== Сервер API: Telegram initData билан хавфсиз уланиш ===== */
+const API={online:false,player:null,leaderboards:{},pending:false};
+function telegramInitData(){return window.Telegram?.WebApp?.initData||''}
+async function apiRequest(path,options={}){
+  const initData=telegramInitData();
+  if(!initData)throw new Error('Telegram Mini App ichidan oching');
+  const headers={'Content-Type':'application/json','X-Telegram-Init-Data':initData,...(options.headers||{})};
+  const response=await fetch(CFG.API_BASE+path,{...options,headers});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.message||data.error||('HTTP '+response.status));
+  return data;
+}
+async function connectServer(){
+  if(API.pending||!telegramInitData())return;
+  API.pending=true;
+  try{
+    const data=await apiRequest('/api/me');API.player=data.player;API.online=true;
+    // Ҳозирча сервердан фақат тасдиқланган рекорд/статистикани оламиз.
+    S.best=Math.max(S.best,Number(data.player.bestScore)||0);
+    S.stats.games=Math.max(S.stats.games,Number(data.player.gamesPlayed)||0);
+    S.stats.maxTile=Math.max(S.stats.maxTile,Number(data.player.maxTile)||0);
+    save();renderAll();
+    $('accountInfo').textContent=data.player.username?'@'+data.player.username:data.player.displayName;
+  }catch(error){console.warn('API connection:',error.message);$('accountInfo').textContent='Server: '+error.message;}
+  finally{API.pending=false;}
+}
+async function sendGameResult(game){
+  if(!game||game.sentToServer||!telegramInitData())return;
+  game.sentToServer=true;save();
+  try{
+    const maxTile=Math.max(0,...game.tiles.map(t=>Number(t.v)||0));
+    await apiRequest('/api/game/result',{method:'POST',body:JSON.stringify({gameId:game.gameId,score:game.score,maxTile})});
+    API.online=true;
+  }catch(error){game.sentToServer=false;save();console.warn('Natijani serverga yuborib bo‘lmadi:',error.message);}
+}
+async function loadLeaderboard(){
+  if(!telegramInitData())return;
+  const period=ratingPeriod;
+  try{
+    const data=await apiRequest('/api/leaderboard?period='+period);
+    API.leaderboards[period]=data.entries||[];
+    const box=document.querySelector('#ratingPage .card');
+    if(!box)return;
+    const rows=API.leaderboards[period];
+    box.innerHTML=rows.length?'<div style="display:grid;gap:9px">'+rows.map(r=>`<div class="card-row" style="border-bottom:1px solid #30415b;padding-bottom:8px"><b>#${r.rank} ${escapeHtml(r.display_name||'Player')}</b><strong>${Number(r.score)||0}</strong></div>`).join('')+'</div>':'<div class="empty">Hozircha natijalar yo‘q</div>';
+  }catch(error){console.warn('Leaderboard:',error.message)}
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const $=id=>document.getElementById(id);
+const tr=(k,p)=>{let s=(I18N[S.set.lang]||I18N.ru)[k]??I18N.ru[k]??k;if(p)for(const x in p)s=s.replace('{'+x+'}',p[x]);return s};
+const regenH=l=>25-Math.min(l,CFG.MAX_LVL);
+const regenMs=l=>regenH(l)*3600000;
+const upPrice=l=>20+12*(l-1);
+const pad=n=>String(n).padStart(2,'0');
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}:${pad(m)}:${pad(s%60)}`:`${pad(m)}:${pad(s%60)}`}
+/* ===== Звук и вибрация ===== */
+let ac;
+function beep(f,d=.08,type='sine',v=.12,delay=0){if(!S.set.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function snd(k){const m={move:()=>beep(180,.05,'triangle',.08),merge:()=>{beep(420,.09,'sine',.12);beep(630,.1,'sine',.1,.06)},over:()=>[330,262,196].forEach((f,i)=>beep(f,.2,'sawtooth',.08,i*.15)),chest:()=>[523,659,784,1047].forEach((f,i)=>beep(f,.15,'sine',.12,i*.09)),tap:()=>beep(300,.04,'square',.05)};(m[k]||(()=>{}))()}
+function buzz(k){if(!S.set.vib)return;const h=window.Telegram?.WebApp?.HapticFeedback;try{if(h){k==='err'?h.notificationOccurred('error'):h.impactOccurred(k==='hard'?'medium':'light')}else navigator.vibrate?.(k==='err'?[60,40,60]:k==='hard'?25:10)}catch(e){}}
+/* ===== Таймеры: билеты и бустеры ===== */
+function tick(){const now=Date.now();let ch=false;
+  if(S.tickets<CFG.TICKET_MAX){if(!S.ticketNext)S.ticketNext=now+CFG.TICKET_MS;while(S.tickets<CFG.TICKET_MAX&&now>=S.ticketNext){S.tickets++;S.ticketNext+=CFG.TICKET_MS;ch=true}if(S.tickets>=CFG.TICKET_MAX)S.ticketNext=0}else S.ticketNext=0;
+  for(const k in S.boosts){const b=S.boosts[k],iv=regenMs(b.l);if(b.n<CFG.BOOST_MAX){if(!b.next)b.next=now+iv;while(b.n<CFG.BOOST_MAX&&now>=b.next){b.n++;b.next+=iv;ch=true}if(b.n>=CFG.BOOST_MAX)b.next=0}else b.next=0}
+  if(ch)save();return ch}
+const sig=()=>S.tickets+'|'+Object.values(S.boosts).map(b=>b.n).join(',')+'|'+S.chests.map(c=>c?(Date.now()>=c.readyAt?1:0):'-').join('');
+let lastSig='';
+function updateTimers(){const now=Date.now();document.querySelectorAll('[data-tick]').forEach(el=>{const[k,a]=el.dataset.tick.split(':');let t=0;if(k==='ticket')t=S.ticketNext;else if(k==='boost')t=S.boosts[a].next;else if(k==='chest'){const c=S.chests[a];t=c?c.readyAt:0}
+  if(k==='ticket'&&!t){el.textContent=tr('full');return}el.textContent=t?fmt(t-now):''})}
+setInterval(()=>{tick();const s=sig();if(s!==lastSig){lastSig=s;renderAll()}else updateTimers()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderAll()}});
+/* ===== Реклама (Adsgram) ===== */
+let adCtrl=null;
+let adReported=false;
+function adProblem(why){adReported=true;console.warn('Adsgram:',why);toast(tr('adFail')+(why?' — '+why:''),6000)}
+function showAd(){return new Promise(res=>{
+  if(CFG.ADSGRAM_BLOCK_ID){
+    if(!window.Adsgram){adProblem('Adsgram SDK yuklanmadi (sad.adsgram.ai)');res(false);return}
+    try{adCtrl=adCtrl||window.Adsgram.init({blockId:String(CFG.ADSGRAM_BLOCK_ID)});
+      adCtrl.show().then(r=>res(!!(r&&r.done))).catch(r=>{if(r&&r.error)adProblem((r.state?r.state+': ':'')+(r.description||'error'));res(false)})}
+    catch(e){adProblem(e&&e.message||String(e));res(false)}
+    return}
+  const o=$('adOv');o.style.display='flex';let n=3;$('adCount').textContent=n;
+  const end=v=>{clearInterval(iv);o.style.display='none';res(v)};
+  const iv=setInterval(()=>{n--;$('adCount').textContent=n;if(n<=0)end(true)},1000);$('adSkip').onclick=()=>end(false)})}
+async function watchAd(){adReported=false;const ok=await showAd();if(!ok&&!adReported)toast(tr('adFail'));return ok}
+/* ===== UI-помощники ===== */
+let toastT;function toast(m,ms=2200){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+function modal({title,text='',html='',btns=[]}){$('modalTitle').textContent=title;const t=$('modalText');if(html)t.innerHTML=html;else{t.innerHTML='';const p=document.createElement('p');p.textContent=text;t.appendChild(p)}
+  const a=$('modalActions');a.innerHTML='';btns.forEach(x=>{const b=document.createElement('button');b.textContent=x.l;if(x.cls)b.className=x.cls;if(x.off)b.disabled=true;b.onclick=()=>{closeModal();x.fn&&x.fn()};a.appendChild(b)});$('modal').style.display='flex'}
+const closeModal=()=>$('modal').style.display='none';
+const info=(title,text)=>modal({title,text,btns:[{l:'OK',cls:'primary-btn'}]});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.arg===id))}
+/* ===== Игровая логика ===== */
+const els=new Map();let eraseMode=false;
+const G=()=>S.game;
+function emptyCells(){const g=G(),used=new Set(g.tiles.map(t=>t.r*4+t.c)),e=[];for(let i=0;i<16;i++)if(!used.has(i))e.push(i);return e}
+function spawn(){const g=G(),e=emptyCells();if(!e.length)return;const i=e[Math.random()*e.length|0];g.tiles.push({id:g.nid++,v:Math.random()<.9?2:4,r:i>>2,c:i&3,isNew:true})}
+function canMove(){const g=G();if(g.tiles.length<16)return true;const m={};g.tiles.forEach(t=>m[t.r*4+t.c]=t.v);for(let r=0;r<4;r++)for(let c=0;c<4;c++){const v=m[r*4+c];if((c<3&&m[r*4+c+1]===v)||(r<3&&m[(r+1)*4+c]===v))return true}return false}
+function cls(v){return'tile-in '+(v<=2048?'v'+v:'vbig')+(v>=100000?' d5':v>=1000?' d4':v>=100?' d3':'')}
+function setPos(el,t){el.style.setProperty('--r',t.r);el.style.setProperty('--c',t.c)}
+function fullRebuild(){$('tiles').innerHTML='';els.clear();renderTiles()}
+function renderTiles(){const g=G();if(!g){$('tiles').innerHTML='';els.clear();return}
+  const ids=new Set(g.tiles.map(t=>t.id));
+  for(const[id,el]of els)if(!ids.has(id)&&!el.classList.contains('ghost')){el.remove();els.delete(id)}
+  g.tiles.forEach(t=>{let el=els.get(t.id),inn;
+    if(!el){el=document.createElement('div');el.className='tile';el.dataset.id=t.id;inn=document.createElement('div');el.appendChild(inn);setPos(el,t);$('tiles').appendChild(el);els.set(t.id,el)}else{inn=el.firstChild;setPos(el,t)}
+    const nc=cls(t.v);if(inn.dataset.v!=t.v){inn.className=nc;inn.textContent=t.v;inn.dataset.v=t.v}
+    if(t.isNew){inn.classList.add('new');delete t.isNew}
+    if(t.merged){inn.classList.remove('pop');void inn.offsetWidth;inn.classList.add('pop');delete t.merged}});
+  $('score').textContent=g.score;$('best').textContent=S.best}
+function move(dir){const g=G();if(!g||g.over||eraseMode)return;
+  const[dr,dc]={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]}[dir];
+  const snap={tiles:g.tiles.map(t=>({id:t.id,v:t.v,r:t.r,c:t.c})),score:g.score};
+  const map=Array.from({length:4},()=>Array(4).fill(null));g.tiles.forEach(t=>map[t.r][t.c]=t);
+  const rs=[0,1,2,3],cs=[0,1,2,3];if(dr>0)rs.reverse();if(dc>0)cs.reverse();
+  let moved=false,gain=0,merged=false;const gone=[];
+  for(const r of rs)for(const c of cs){const t=map[r][c];if(!t)continue;let nr=r,nc=c,tgt=null;
+    while(true){const pr=nr+dr,pc=nc+dc;if(pr<0||pr>3||pc<0||pc>3)break;const o=map[pr][pc];if(!o){nr=pr;nc=pc;continue}if(o.v===t.v&&!o.lk)tgt=o;break}
+    if(tgt){map[r][c]=null;gone.push(t);t.r=tgt.r;t.c=tgt.c;tgt.v*=2;tgt.lk=true;tgt.merged=true;gain+=tgt.v;merged=true;moved=true}
+    else if(nr!==r||nc!==c){map[r][c]=null;map[nr][nc]=t;t.r=nr;t.c=nc;moved=true}}
+  if(!moved)return;
+  g.tiles=g.tiles.filter(t=>!gone.includes(t));g.tiles.forEach(t=>delete t.lk);
+  gone.forEach(t=>{const el=els.get(t.id);if(!el)return;el.classList.add('ghost');setPos(el,t);setTimeout(()=>{el.remove();els.delete(t.id)},140)});
+  g.snap=snap;g.score+=gain;if(g.score>S.best)S.best=g.score;
+  spawn();renderTiles();snd(merged?'merge':'move');buzz(merged?'hard':'light');
+  if(!canMove()){g.over=true;save();setTimeout(showGameOver,380)}else save()}
+function useBooster(k){const g=G();if(!g||g.over)return;const b=S.boosts[k];
+  if(k==='erase'&&eraseMode){setErase(false);return}
+  if(b.n<=0){toast(tr('moreAd'));showPage('boostersPage');return}
+  if(k==='undo'){if(!g.snap){toast(tr('noUndo'));return}g.tiles=g.snap.tiles.map(t=>({...t}));g.score=g.snap.score;g.snap=null;spend('undo');fullRebuild()}
+  else if(k==='shuffle'){const cells=[...Array(16).keys()].sort(()=>Math.random()-.5);g.tiles.forEach((t,i)=>{t.r=cells[i]>>2;t.c=cells[i]&3});g.snap=null;spend('shuffle');renderTiles()}
+  else if(k==='erase'){if(!g.tiles.length)return;setErase(true)}
+  save();renderAll()}
+function spend(k){const b=S.boosts[k];b.n--;if(!b.next)b.next=Date.now()+regenMs(b.l)}
+function setErase(on){eraseMode=on;$('boardWrap').classList.toggle('erase-on',on);$('bErase').classList.toggle('on',on);const h=$('hint');h.textContent=tr(on?'eraseHint':'swipe');h.classList.toggle('warn',on)}
+function eraseTile(id){const g=G();if(!g||!eraseMode)return;const i=g.tiles.findIndex(t=>t.id===id);if(i<0)return;g.tiles.splice(i,1);g.snap=null;spend('erase');setErase(false);buzz('hard');snd('tap');renderTiles();save();renderAll()}
+/* ===== Жизненный цикл игры ===== */
+function begin(){S.game={tiles:[],score:0,over:false,cont:false,nid:1,snap:null,gameId:(crypto.randomUUID?crypto.randomUUID():('g'+Date.now()+Math.random().toString(36).slice(2,10)))};spawn();spawn();setErase(false);save();fullRebuild();showPage('gamePage');renderAll()}
+function startNew(){if(S.tickets<=0){modal({title:tr('noTicketsT'),text:tr('noTicketsX'),btns:[{l:tr('watchPlay'),cls:'primary-btn',fn:async()=>{if(await watchAd())begin();else showPage('homePage')}},{l:tr('cancel'),fn:()=>showPage('homePage')}]});return}
+  S.tickets--;if(!S.ticketNext)S.ticketNext=Date.now()+CFG.TICKET_MS;begin()}
+function showGameOver(){const g=G();if(!g)return;g.over=true;save();setErase(false);snd('over');buzz('err');
+  const note=g.score<CFG.CHEST_MIN_SCORE?'<p style="font-size:11px;margin-top:8px">'+tr('chestMin',{n:CFG.CHEST_MIN_SCORE})+'</p>':'';
+  modal({title:tr('gameOver'),html:`<p>${tr('finalScore')}</p><div class="big-num">${g.score}</div>${note}`,btns:[
+    {l:tr('newGame'),cls:'primary-btn',fn:()=>{settleGame();startNew()}},
+    {l:g.cont?tr('contUsed'):tr('cont'),off:g.cont,fn:async()=>{if(await watchAd())applyContinue();else showGameOver()}},
+    {l:tr('toHome'),fn:()=>{settleGame();showPage('homePage');renderAll()}}]})}
+function applyContinue(){const g=G();g.over=false;g.cont=true;g.snap=null;
+  if(!canMove()){const rm=[...g.tiles].sort((a,b)=>a.v-b.v||Math.random()-.5).slice(0,4).map(t=>t.id);g.tiles=g.tiles.filter(t=>!rm.includes(t.id))}
+  save();fullRebuild();renderAll();showPage('gamePage')}
+function settleGame(){const g=G();if(!g)return;sendGameResult(g);S.stats.games++;S.stats.maxTile=Math.max(S.stats.maxTile,...g.tiles.map(t=>t.v),0);
+  if(g.score>=CFG.CHEST_MIN_SCORE){const slot=S.chests.indexOf(null);
+    if(slot<0)toast(tr('chestFull'));
+    else{const tier=g.score<1500?0:g.score<6000?1:2,T=CFG.CHESTS[tier];S.chests[slot]={tier,reward:T.min+Math.floor(Math.random()*(T.max-T.min+1)),readyAt:Date.now()+T.h*3600000};toast(tr('chestGot',{h:T.h}))}}
+  S.game=null;save();els.clear();$('tiles').innerHTML='';renderAll()}
+/* ===== Сундуки, магазин, бустеры ===== */
+function openChest(i){const c=S.chests[i];if(!c||Date.now()<c.readyAt)return;S.coins+=c.reward;S.chests[i]=null;save();snd('chest');buzz('hard');renderAll();
+  modal({title:CFG.CHESTS[c.tier].icon+' '+tr('chestName',{h:CFG.CHESTS[c.tier].h}),html:`<p>${tr('chestReward')}</p><div class="big-num">+${c.reward} 🪙</div>`,btns:[{l:'OK',cls:'primary-btn'}]})}
+async function speedChest(i){const c=S.chests[i];if(!c)return;if(!await watchAd())return;c.readyAt-=CFG.CHEST_SPEED_MS;save();renderAll()}
+function buy(id){if(id==='ticket'){if(S.tickets>=CFG.TICKET_MAX)return toast(tr('ticketFull'));if(S.coins<CFG.TICKET_PRICE)return toast(tr('noCoins'));S.coins-=CFG.TICKET_PRICE;S.tickets++;if(S.tickets>=CFG.TICKET_MAX)S.ticketNext=0}
+  else{const b=S.boosts[id];if(b.n>=CFG.BOOST_MAX)return toast(tr('stockFull'));if(S.coins<CFG.BOOST_PRICE)return toast(tr('noCoins'));S.coins-=CFG.BOOST_PRICE;b.n++;if(b.n>=CFG.BOOST_MAX)b.next=0}
+  save();snd('tap');toast(tr('bought'));renderAll()}
+async function adBoost(id){const b=S.boosts[id];if(b.n>=CFG.BOOST_MAX)return toast(tr('stockFull'));if(!await watchAd())return;b.n++;if(b.n>=CFG.BOOST_MAX)b.next=0;save();renderAll()}
+async function adCoins(){if(!await watchAd())return;S.coins+=CFG.AD_COINS;save();toast('+'+CFG.AD_COINS+' 🪙');renderAll()}
+function upgrade(id){const b=S.boosts[id];if(b.l>=CFG.MAX_LVL)return;const p=upPrice(b.l);if(S.coins<p)return toast(tr('noCoins'));S.coins-=p;b.l++;if(b.next)b.next=Math.min(b.next,Date.now()+regenMs(b.l));save();snd('tap');renderAll()}
+/* ===== Отрисовка ===== */
+const BICON={undo:'↶',shuffle:'🔀',erase:'✖'};
+function renderBoosters(){$('boosterList').innerHTML=['undo','shuffle','erase'].map(id=>{const b=S.boosts[id],max=b.l>=CFG.MAX_LVL;
+  return`<div class="card"><h3>${BICON[id]} ${tr(id)}</h3><p>${tr('d_'+id)}</p><p style="margin-top:6px">${tr('stock')}: <b>${b.n}/${CFG.BOOST_MAX}</b> · ${tr('level')}: <b>${b.l}/${CFG.MAX_LVL}</b></p><p>${tr('regen')}: <b>${tr('perH',{h:regenH(b.l)})}</b>${b.n<CFG.BOOST_MAX?` · ${tr('nextIn')}: <b data-tick="boost:${id}"></b>`:''}</p>
+  <div class="btn-row"><button class="small-btn hi" data-act="adboost" data-arg="${id}">📺 +1</button><button class="small-btn" data-act="buy" data-arg="${id}">${CFG.BOOST_PRICE} 🪙</button><button class="small-btn" data-act="upgrade" data-arg="${id}" ${max?'disabled':''}>${max?tr('maxLvl'):'⬆ '+upPrice(b.l)+' 🪙'}</button></div></div>`}).join('')}
+function renderChests(){const now=Date.now();$('chestGrid').innerHTML=S.chests.map((c,i)=>{if(!c)return`<div class="slot empty"><span class="si">▫️</span><small>${tr('chestEmpty')}</small></div>`;const T=CFG.CHESTS[c.tier];
+  return`<div class="slot"><span class="si">${T.icon}</span><b>${tr('chestName',{h:T.h})}</b>${now>=c.readyAt?`<small class="ok">${tr('chestReady')}</small><button class="small-btn hi" data-act="copen" data-arg="${i}">${tr('chestOpen')}</button>`:`<small data-tick="chest:${i}"></small><button class="small-btn" data-act="cspeed" data-arg="${i}">📺 −1 ${tr('h')}</button>`}</div>`}).join('')}
+let ratingPeriod='all';
+function renderRating(){document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));const pt=$('ratingPeriodT');if(pt)pt.textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod]);if(API.online||telegramInitData())loadLeaderboard()}
+function renderAll(){const g=G(),B=S.boosts;
+  document.querySelectorAll('.w-coins').forEach(e=>e.textContent=S.coins);document.querySelectorAll('.w-tickets').forEach(e=>e.textContent=S.tickets+'/'+CFG.TICKET_MAX);renderRating();
+  $('coins').textContent=S.coins;$('tickets').textContent=S.tickets+'/'+CFG.TICKET_MAX;$('bestHome').textContent=S.best;$('best').textContent=S.best;
+  $('boostSummary').textContent=`${B.undo.n} / ${B.shuffle.n} / ${B.erase.n}`;
+  $('cUndo').textContent=B.undo.n;$('cShuffle').textContent=B.shuffle.n;$('cErase').textContent=B.erase.n;
+  $('heroT').textContent=tr(g?'resume':'ready');$('heroP').textContent=g?tr('inGame',{n:g.score}):tr('goal');$('homePlay').textContent=tr(g?'resume':'play');
+  if(!eraseMode)$('hint').textContent=tr('swipe');
+  $('statsInfo').textContent=`${tr('games')}: ${S.stats.games} · ${tr('best')}: ${S.best} · ${tr('maxTile')}: ${S.stats.maxTile}`;
+  $('sound').checked=S.set.sound;$('vibration').checked=S.set.vib;
+  renderBoosters();renderChests();updateTimers();lastSig=sig()}
+function setLang(v){S.set.lang=v;save();document.documentElement.lang=v;$('lang').value=v;$('langSetting').value=v;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+  $('adT').textContent=tr('adT');$('adX').textContent=tr('adX');$('adSkip').textContent=tr('skip');if(!window.Telegram?.WebApp?.initDataUnsafe?.user)$('accountInfo').textContent=tr('local');renderAll()}
+/* ===== События ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,x=b.dataset.arg;
+  switch(a){
+    case'nav':showPage(x);renderAll();break;
+    case'rtab':ratingPeriod=x;renderRating();break;
+    case'play':{const g=G();if(g&&g.over){showPage('gamePage');showGameOver()}else if(g){showPage('gamePage')}else startNew();break}
+    case'use':useBooster(x);break;
+    case'giveup':if(G()&&!G().over)modal({title:tr('giveupQ'),text:tr('giveupX'),btns:[{l:tr('yes'),cls:'primary-btn',fn:showGameOver},{l:tr('no')}]});break;
+    case'buy':buy(x);break;case'adboost':adBoost(x);break;case'upgrade':upgrade(x);break;case'adcoins':adCoins();break;
+    case'copen':openChest(+x);break;case'cspeed':speedChest(+x);break;
+    case'stars':info('⭐ Telegram Stars',tr('serverOnly'));break;
+  }});
+$('lang').onchange=e=>setLang(e.target.value);$('langSetting').onchange=e=>setLang(e.target.value);
+$('sound').onchange=e=>{S.set.sound=e.target.checked;save();if(S.set.sound)snd('tap')};
+$('vibration').onchange=e=>{S.set.vib=e.target.checked;save();buzz('hard')};
+let ps=null;const bw=$('boardWrap');
+bw.addEventListener('pointerdown',e=>{ps={x:e.clientX,y:e.clientY,t:e.target}});
+bw.addEventListener('pointercancel',()=>ps=null);
+window.addEventListener('pointerup',e=>{if(!ps)return;const dx=e.clientX-ps.x,dy=e.clientY-ps.y,tg=ps.t;ps=null;
+  if(Math.hypot(dx,dy)<12){if(eraseMode){const el=tg.closest&&tg.closest('.tile');if(el)eraseTile(+el.dataset.id)}return}
+  if(Math.max(Math.abs(dx),Math.abs(dy))>24)move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
+document.addEventListener('keydown',e=>{const d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(d){e.preventDefault();if($('gamePage').classList.contains('active'))move(d)}});
+/* ===== Telegram ===== */
+if(window.Telegram?.WebApp){const tg=window.Telegram.WebApp;tg.ready();tg.expand();try{tg.setHeaderColor('#101b2c');tg.setBackgroundColor('#0d1524');tg.disableVerticalSwipes?.()}catch(e){}
+  const u=tg.initDataUnsafe?.user;if(u){$('profile').textContent='👤 '+(u.first_name||u.username||'');$('accountInfo').textContent=u.username?'@'+u.username:'Telegram'}}
+/* ===== Старт ===== */
+tick();setLang(S.set.lang);connectServer();
+if(S.game){fullRebuild();if(S.game.over){showPage('gamePage');showGameOver()}}
+</script>
+</body>
+</html>
