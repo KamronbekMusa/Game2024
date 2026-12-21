@@ -68,6 +68,23 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
 @media(min-width:520px){.app{padding-left:20px;padding-right:20px}}
 @media(max-height:690px){.app{padding-top:calc(5px + var(--safe-t));padding-bottom:calc(72px + var(--safe-b))}.top{padding-bottom:6px}.wallet{margin-bottom:8px}.wallet-card{padding:7px}.hero{padding:11px;margin-bottom:8px}.game-hint{margin:4px 0}.board-wrap{width:min(100%,42svh,420px)}}
  .top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.brand{display:contents}.brand h1,.brand small{display:none}.top-right{display:contents}.top .logo,.top .pill{width:100%;height:44px;min-width:0;border-radius:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .pill{display:grid;place-items:center;font-size:12px}.top select.pill{display:block}.brand>div:last-child{display:none}
+
+#prizes{background:linear-gradient(135deg,#342b1b,#1c293e 65%);border:1px solid #806338;overflow:hidden}
+.prize-head{font-size:19px;font-weight:800;margin-bottom:12px;color:#ffe3a1}
+.prize-row{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;margin:10px 0}
+.prize-medal{font-size:25px;text-align:center}.prize-label{font-size:13px;font-weight:700}.prize-track{height:7px;border-radius:8px;background:#ffffff18;margin-top:5px;overflow:hidden}.prize-fill{height:100%;border-radius:8px;background:var(--pc);width:var(--pw)}.prize-money{font-size:20px;font-weight:800;color:var(--pc)}
+</style>
+<style>
+.arena-banner{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:22px 18px 18px;margin:0 0 12px;background:radial-gradient(ellipse at 85% 15%,#7054b9 0%,transparent 48%),linear-gradient(145deg,#242052,#142c47 70%,#103947);border:1px solid #665b9d;box-shadow:0 12px 28px #0004;text-align:center;flex-shrink:0}
+.arena-kicker{font-size:10px;letter-spacing:3px;color:#c4b5fd;font-weight:800}.arena-art{display:flex;justify-content:center;align-items:center;gap:6px;margin:13px auto 9px;transform:rotate(-3deg)}.arena-art span{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;font-weight:900;font-size:21px;color:#fff;box-shadow:0 5px 0 #0003,0 8px 16px #0003;border:1px solid #ffffff50}.arena-art span:nth-child(1){background:#3b82b9;transform:translateY(8px)}.arena-art span:nth-child(2){background:#7256c7}.arena-art span:nth-child(3){background:#d18a37;transform:translateY(-5px)}.arena-art span:nth-child(4){background:#d7aa42;color:#332300;transform:translateY(-12px)}
+.arena-banner h2{font-size:27px;line-height:1.1;margin:12px 0 5px;color:#fff}.arena-banner p{color:#d5d9f0;font-size:13px;margin:0 0 13px}.arena-banner .play{display:block;width:100%;font-size:17px;color:white;background:linear-gradient(110deg,#8858ef,#536ff0);border:1px solid #b6a3ff;box-shadow:0 5px 20px #7c5cff55}.arena-prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}.arena-prizes button{background:#1b2a40;border:1px solid #394b65;border-radius:14px;padding:9px 3px;color:#fff;text-align:center}.arena-prizes b{display:block;font-size:17px}.arena-prizes small{font-size:10px;color:#b9c7db}.arena-prizes button:first-child{border-color:#b58c3c}.arena-prizes button:nth-child(2){border-color:#8796aa}.arena-prizes button:nth-child(3){border-color:#a16e4b}.arena-caption{font-size:13px;font-weight:800;margin:2px 2px 7px;color:#f3d383}
+@media(max-height:680px){.arena-banner{padding:12px}.arena-art{margin:6px auto}.arena-art span{width:39px;height:39px;font-size:16px}.arena-banner h2{font-size:21px;margin:5px 0}.arena-banner p{margin-bottom:8px}}
+</style>
+<style>
+.ref-banner{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:26px 18px;margin:12px 0 20px;border-radius:24px;background:linear-gradient(135deg,#5032ad,#753ec4 52%,#1d70a5);border:1px solid #aa83ff;box-shadow:0 8px 24px #4520a34d;color:white;min-height:220px;justify-content:center}
+.ref-banner h2{font-size:clamp(20px,5vw,30px);line-height:1.25;font-weight:800;color:white;margin:0;max-width:540px;text-shadow:0 2px 8px #28124c}
+.ref-art{font-size:48px;line-height:1.1;filter:drop-shadow(0 3px 6px #382064)}.ref-art span{font-size:34px}
+.ref-banner .small-btn{background:#ffd65a;color:#34220a;font-size:16px;font-weight:800;padding:12px 22px;border-radius:14px;border:0}
 </style>
 </head>
 <body>
@@ -76,7 +93,8 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
 
   <section class="page active" id="homePage">
     <div class="wallet"><div class="wallet-card"><span class="ico">🪙</span><strong id="coins">50</strong><small data-i="coins"></small></div><div class="wallet-card"><span class="ico">🎟️</span><strong id="tickets">5/5</strong><small data-i="tickets"></small></div><div class="wallet-card"><span class="ico">🏆</span><strong id="bestHome">0</strong><small data-i="best"></small></div></div>
-    <div class="hero"><div class="hero-row"><div><h2 id="heroT"></h2><p id="heroP"></p></div><button class="play" id="homePlay" data-act="play"></button></div></div>
+    <div class="arena-banner"><div class="arena-kicker">PUZZLE ARENA</div><div class="arena-art" aria-hidden="true"><span>2</span><span>4</span><span>8</span><span>2048</span></div><h2 id="heroT"></h2><p id="heroP"></p><button class="play" id="homePlay" data-act="play"></button></div>
+    <div class="arena-caption" id="arenaPrizeTitle"></div><div class="arena-prizes"><button data-act="nav" data-arg="ratingPage"><span>🥇</span><b style="color:#ffd36b">$30</b><small>1</small></button><button data-act="nav" data-arg="ratingPage"><span>🥈</span><b style="color:#d3dfef">$15</b><small>2</small></button><button data-act="nav" data-arg="ratingPage"><span>🥉</span><b style="color:#e9a477">$5</b><small>3</small></button></div>
     <div class="quick-grid">
       <button class="quick" data-act="nav" data-arg="boostersPage"><span class="qico">⚡</span><strong data-i="boosters"></strong><small id="boostSummary"></small></button>
       <div class="quick"><span class="qico">⏱️</span><strong data-i="nextTicket"></strong><small data-tick="ticket"></small></div>
@@ -109,7 +127,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
 
   <section class="page" id="boostersPage"><div class="wallet-bar"><span>🪙 <b class="w-coins">0</b></span><span>🎟️ <b class="w-tickets">0</b></span></div><div class="section-title" data-i="boosters"></div><div id="boosterList"></div></section>
 
-  <section class="page" id="ratingPage"><div class="section-title" data-i="rating"></div><div class="card" id="prizes"><h3>🏆 TOP 3 · $30 / $15 / $5</h3></div><div class="tabs" id="ratingTabs"><button class="tab active" data-act="rtab" data-arg="all" data-i="rAll"></button><button class="tab" data-act="rtab" data-arg="month" data-i="rMonth"></button><button class="tab" data-act="rtab" data-arg="week" data-i="rWeek"></button><button class="tab" data-act="rtab" data-arg="day" data-i="rDay"></button></div><div class="card"><div class="empty">🏆<br><br><b id="ratingPeriodT" style="color:#f6f8fc"></b><br><br><span data-i="ratingServer"></span></div></div></section>
+  <section class="page" id="ratingPage"><div class="section-title" data-i="rating"></div><div class="card" id="prizes"><div id="prizeContent"></div></div><div class="tabs" id="ratingTabs"><button class="tab active" data-act="rtab" data-arg="all" data-i="rAll"></button><button class="tab" data-act="rtab" data-arg="month" data-i="rMonth"></button><button class="tab" data-act="rtab" data-arg="week" data-i="rWeek"></button><button class="tab" data-act="rtab" data-arg="day" data-i="rDay"></button></div><div class="card"><div class="empty">🏆<br><br><b id="ratingPeriodT" style="color:#f6f8fc"></b><br><br><span data-i="ratingServer"></span></div></div></section>
 
   <section class="page" id="settingsPage"><div class="section-title" data-i="settings"></div>
     <div class="card">
@@ -121,7 +139,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
     <div class="card"><div class="setting-row" style="padding:0"><span data-i="account"></span><span class="muted" id="accountInfo"></span></div></div>
   </section>
 <section class="page" id="tasksPage"><div class="section-title" data-i="tasks"></div><div id="taskList"></div></section>
-<section class="page" id="friendsPage"><div class="section-title" data-i="friends"></div><div class="card"><p data-i="refText"></p><button class="small-btn" data-act="invite" data-i="invite"></button></div><div id="refList"></div></section>
+<section class="page" id="friendsPage"><div class="section-title" data-i="friends"></div><div class="ref-banner"><div class="ref-art">👥 <span>🪙</span></div><h2 data-i="refText"></h2><button class="small-btn" data-act="invite" data-i="invite"></button></div><div id="refList"></div></section>
 </div>
 
 <nav class="bottom-nav">
@@ -157,8 +175,8 @@ Object.assign(I18N.uz,{tasks:'Vazifalar',friends:'Do‘stlar',refText:'Har bir t
 Object.assign(I18N.en,{tasks:'Tasks',friends:'Friends',refText:'Invite a friend: both receive 10 coins.',invite:'Invite friends'});
 // Fill with your actual Telegram channel, group and partnership links.
 const TASK_LINKS={channel:'',group:'',partner:''};
-const TASK_LABELS={ru:['Игровой канал','Игровая группа','Пригласить друзей','Связь для партнёрства'],uz:['O‘yin kanali','O‘yin guruhi','Do‘stlarni taklif qilish','Hamkorlik uchun aloqa'],en:['Game channel','Game group','Invite friends','Partnership contact']};
-function renderTasks(){const el=$('taskList');if(!el)return;const labels=TASK_LABELS[S.set.lang]||TASK_LABELS.ru;el.innerHTML=['channel','group','invite','partner'].map((k,i)=>`<div class="card"><div class="card-row"><div><h3>${labels[i]}</h3><p>+10 🪙</p></div><button class="small-btn" data-act="task" data-arg="${k}" ${S.tasks?.[k]?'disabled':''}>${S.tasks?.[k]?'✓':'➜'}</button></div></div>`).join('')}
+const TASK_LABELS={ru:['Игровой канал','Наш чат 2048','Пригласить друзей','Связь для партнёрства'],uz:['O‘yin kanali','Bizning chat 2048','Do‘stlarni taklif qilish','Hamkorlik uchun aloqa'],en:['Game channel','Our chat 2048','Invite friends','Partnership contact']};
+function renderTasks(){const el=$('taskList');if(!el)return;const labels=TASK_LABELS[S.set.lang]||TASK_LABELS.ru;el.innerHTML=['channel','group','invite','partner'].map((k,i)=>`<div class="card"><div class="card-row"><div><h3>${labels[i]}</h3>${k==='partner'?'':'<p>+10 🪙</p>'}</div><button class="small-btn" data-act="task" data-arg="${k}" ${S.tasks?.[k]?'disabled':''}>${S.tasks?.[k]?'✓':'➜'}</button></div></div>`).join('')}
 function doTask(k){if(k==='invite'){inviteFriend();return}const url=TASK_LINKS[k];if(!url){toast('Ссылка ещё не настроена');return}window.Telegram?.WebApp?.openTelegramLink?.(url);if(!window.Telegram?.WebApp)window.open(url,'_blank');toast('Проверка задания требует настройки сервера')}
 function inviteFriend(){const bot=CFG.BOT_USERNAME;if(!bot){toast('Укажите имя бота в CFG.BOT_USERNAME');return}const id=window.Telegram?.WebApp?.initDataUnsafe?.user?.id;if(!id)return toast(tr('serverOnly'));const url='https://t.me/'+bot+'?startapp=ref_'+id;window.Telegram.WebApp.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url));}
 /* ===== Состояние ===== */
@@ -331,13 +349,14 @@ function renderChests(){}
 const BICON={undo:'↶',shuffle:'🔀',erase:'✖'};
 function renderBoosters(){$('boosterList').innerHTML=['undo','shuffle','erase'].map(id=>{const b=S.boosts[id];return `<div class="card"><h3>${BICON[id]} ${tr(id)}</h3><p>${tr('d_'+id)}</p><p>${tr('stock')}: ${b.n}</p><div class="btn-row"><button class="small-btn hi" data-act="adboost" data-arg="${id}">📺 +1</button><button class="small-btn" data-act="buy" data-arg="${id}">${priceOf(id)} 🪙</button></div></div>`}).join('')}
 let ratingPeriod='all';
-function renderRating(){$('prizes').style.display=ratingPeriod==='month'?'block':'none';document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));const pt=$('ratingPeriodT');if(pt)pt.textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod]);if(API.online||telegramInitData())loadLeaderboard()}
+function renderPrizeCard(){const lang=S.set.lang||'ru';const labels={ru:['Призы месяца','1 место','2 место','3 место'],uz:['Ойлик совринлар','1-ўрин','2-ўрин','3-ўрин'],en:['Monthly prizes','1st place','2nd place','3rd place']};const t=labels[lang]||labels.ru;const el=$('prizeContent');if(!el)return;el.innerHTML='<div class="prize-head">🏆 '+t[0]+'</div>'+[30,15,5].map((v,i)=>`<div class="prize-row" style="--pc:${['#ffd36b','#d3dfef','#e9a477'][i]};--pw:${v/30*100}%"><span class="prize-medal">${['🥇','🥈','🥉'][i]}</span><div><div class="prize-label">${t[i+1]}</div><div class="prize-track"><div class="prize-fill"></div></div></div><span class="prize-money">$${v}</span></div>`).join('')}
+function renderRating(){renderPrizeCard();$('prizes').style.display=ratingPeriod==='month'?'block':'none';document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));const pt=$('ratingPeriodT');if(pt)pt.textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod]);if(API.online||telegramInitData())loadLeaderboard()}
 function renderAll(){const g=G(),B=S.boosts;
   document.querySelectorAll('.w-coins').forEach(e=>e.textContent=S.coins);document.querySelectorAll('.w-tickets').forEach(e=>e.textContent=S.tickets+'/'+CFG.TICKET_MAX);renderRating();
   $('coins').textContent=S.coins;$('tickets').textContent=S.tickets+'/'+CFG.TICKET_MAX;$('bestHome').textContent=S.best;$('best').textContent=S.best;
   $('boostSummary').textContent=`${B.undo.n} / ${B.shuffle.n} / ${B.erase.n}`;
   $('cUndo').textContent=B.undo.n;$('cShuffle').textContent=B.shuffle.n;$('cErase').textContent=B.erase.n;
-  $('heroT').textContent=tr(g?'resume':'ready');$('heroP').textContent=g?tr('inGame',{n:g.score}):tr('goal');$('homePlay').textContent=tr(g?'resume':'play');
+  $('arenaPrizeTitle').textContent=({ru:'🏆 Призы месяца · ТОП 3',uz:'🏆 Oylik sovrinlar · TOP 3',en:'🏆 Monthly prizes · TOP 3'})[S.set.lang]||'🏆 Призы месяца · ТОП 3'; $('heroT').textContent=tr(g?'resume':'ready');$('heroP').textContent=g?tr('inGame',{n:g.score}):tr('goal');$('homePlay').textContent=tr(g?'resume':'play');
   if(!eraseMode)$('hint').textContent=tr('swipe');
   $('statsInfo').textContent=`${tr('games')}: ${S.stats.games} · ${tr('best')}: ${S.best} · ${tr('maxTile')}: ${S.stats.maxTile}`;
   $('sound').checked=S.set.sound;$('vibration').checked=S.set.vib;
