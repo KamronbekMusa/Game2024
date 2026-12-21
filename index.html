@@ -67,11 +67,12 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
 .toast{position:fixed;z-index:50;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%);background:#243650;border:1px solid #4a6285;color:#fff;font-size:12px;padding:10px 14px;border-radius:12px;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
 @media(min-width:520px){.app{padding-left:20px;padding-right:20px}}
 @media(max-height:690px){.app{padding-top:calc(5px + var(--safe-t));padding-bottom:calc(72px + var(--safe-b))}.top{padding-bottom:6px}.wallet{margin-bottom:8px}.wallet-card{padding:7px}.hero{padding:11px;margin-bottom:8px}.game-hint{margin:4px 0}.board-wrap{width:min(100%,42svh,420px)}}
+ .top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.brand{display:contents}.brand h1,.brand small{display:none}.top-right{display:contents}.top .logo,.top .pill{width:100%;height:44px;min-width:0;border-radius:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .pill{display:grid;place-items:center;font-size:12px}.top select.pill{display:block}.brand>div:last-child{display:none}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top"><div class="brand"><div class="logo">2048</div><div><h1>2048</h1><small>PUZZLE ARENA</small></div></div><div class="top-right"><span class="pill" id="profile">👤</span><select class="pill" id="lang" aria-label="Language"><option value="ru">RU</option><option value="uz">UZ</option><option value="en">EN</option></select></div></header>
+  <header class="top"><div class="brand"><div class="logo">2048</div><div><h1>2048</h1><small>PUZZLE ARENA</small></div></div><div class="top-right"><span class="pill" id="profile">👤</span><button class="pill" data-act="nav" data-arg="settingsPage">⚙️</button><select class="pill" id="lang" aria-label="Language"><option value="ru">RU</option><option value="uz">UZ</option><option value="en">EN</option></select></div></header>
 
   <section class="page active" id="homePage">
     <div class="wallet"><div class="wallet-card"><span class="ico">🪙</span><strong id="coins">50</strong><small data-i="coins"></small></div><div class="wallet-card"><span class="ico">🎟️</span><strong id="tickets">5/5</strong><small data-i="tickets"></small></div><div class="wallet-card"><span class="ico">🏆</span><strong id="bestHome">0</strong><small data-i="best"></small></div></div>
@@ -80,8 +81,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
       <button class="quick" data-act="nav" data-arg="boostersPage"><span class="qico">⚡</span><strong data-i="boosters"></strong><small id="boostSummary"></small></button>
       <div class="quick"><span class="qico">⏱️</span><strong data-i="nextTicket"></strong><small data-tick="ticket"></small></div>
     </div>
-    <div class="section-title" style="margin-top:14px" data-i="chests"></div>
-    <div class="chest-grid" id="chestGrid"></div>
+
   </section>
 
   <section class="page" id="gamePage">
@@ -99,18 +99,17 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
   <section class="page" id="shopPage">
     <div class="wallet-bar"><span>🪙 <b class="w-coins">0</b></span><span>🎟️ <b class="w-tickets">0</b></span></div>
     <div class="section-title" data-i="shop"></div>
-    <div class="card"><div class="card-row"><div><h3>🎟️ <span data-i="ticketPack"></span></h3><p><span data-i="price"></span>: 20 🪙</p></div><button class="small-btn" data-act="buy" data-arg="ticket">20 🪙</button></div></div>
-    <div class="card"><div class="card-row"><div><h3>↶ <span data-i="undo"></span></h3><p><span data-i="price"></span>: 15 🪙</p></div><button class="small-btn" data-act="buy" data-arg="undo">15 🪙</button></div></div>
-    <div class="card"><div class="card-row"><div><h3>🔀 <span data-i="shuffle"></span></h3><p><span data-i="price"></span>: 15 🪙</p></div><button class="small-btn" data-act="buy" data-arg="shuffle">15 🪙</button></div></div>
-    <div class="card"><div class="card-row"><div><h3>✖ <span data-i="erase"></span></h3><p><span data-i="price"></span>: 15 🪙</p></div><button class="small-btn" data-act="buy" data-arg="erase">15 🪙</button></div></div>
-    <div class="card"><div class="card-row"><div><h3>⬆️ <span data-i="upT"></span></h3><p data-i="upSub"></p></div><button class="small-btn" data-act="nav" data-arg="boostersPage" data-i="go"></button></div></div>
+    <div class="card"><div class="card-row"><div><h3>🎟️ <span data-i="ticketPack"></span></h3><p><span data-i="price"></span>: 30 🪙</p></div><button class="small-btn" data-act="buy" data-arg="ticket">30 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>↶ <span data-i="undo"></span></h3><p><span data-i="price"></span>: 5 🪙</p></div><button class="small-btn" data-act="buy" data-arg="undo">5 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>🔀 <span data-i="shuffle"></span></h3><p><span data-i="price"></span>: 10 🪙</p></div><button class="small-btn" data-act="buy" data-arg="shuffle">10 🪙</button></div></div>
+    <div class="card"><div class="card-row"><div><h3>✖ <span data-i="erase"></span></h3><p><span data-i="price"></span>: 10 🪙</p></div><button class="small-btn" data-act="buy" data-arg="erase">10 🪙</button></div></div>
     <div class="card"><div class="card-row"><div><h3>📺 <span data-i="coinsAd"></span></h3><p data-i="coinsAdSub"></p></div><button class="small-btn hi" data-act="adcoins">📺 +10 🪙</button></div></div>
     <div class="card"><div class="card-row"><div><h3>⭐ <span data-i="starsT"></span></h3><p data-i="starsSub"></p></div><button class="small-btn" data-act="stars">⭐ XTR</button></div></div>
   </section>
 
   <section class="page" id="boostersPage"><div class="wallet-bar"><span>🪙 <b class="w-coins">0</b></span><span>🎟️ <b class="w-tickets">0</b></span></div><div class="section-title" data-i="boosters"></div><div id="boosterList"></div></section>
 
-  <section class="page" id="ratingPage"><div class="section-title" data-i="rating"></div><div class="tabs" id="ratingTabs"><button class="tab active" data-act="rtab" data-arg="all" data-i="rAll"></button><button class="tab" data-act="rtab" data-arg="month" data-i="rMonth"></button><button class="tab" data-act="rtab" data-arg="week" data-i="rWeek"></button><button class="tab" data-act="rtab" data-arg="day" data-i="rDay"></button></div><div class="card"><div class="empty">🏆<br><br><b id="ratingPeriodT" style="color:#f6f8fc"></b><br><br><span data-i="ratingServer"></span></div></div></section>
+  <section class="page" id="ratingPage"><div class="section-title" data-i="rating"></div><div class="card" id="prizes"><h3>🏆 TOP 3 · $30 / $15 / $5</h3></div><div class="tabs" id="ratingTabs"><button class="tab active" data-act="rtab" data-arg="all" data-i="rAll"></button><button class="tab" data-act="rtab" data-arg="month" data-i="rMonth"></button><button class="tab" data-act="rtab" data-arg="week" data-i="rWeek"></button><button class="tab" data-act="rtab" data-arg="day" data-i="rDay"></button></div><div class="card"><div class="empty">🏆<br><br><b id="ratingPeriodT" style="color:#f6f8fc"></b><br><br><span data-i="ratingServer"></span></div></div></section>
 
   <section class="page" id="settingsPage"><div class="section-title" data-i="settings"></div>
     <div class="card">
@@ -121,15 +120,16 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
     <div class="card"><h3 data-i="gameData"></h3><p id="statsInfo"></p></div>
     <div class="card"><div class="setting-row" style="padding:0"><span data-i="account"></span><span class="muted" id="accountInfo"></span></div></div>
   </section>
+<section class="page" id="tasksPage"><div class="section-title" data-i="tasks"></div><div id="taskList"></div></section>
+<section class="page" id="friendsPage"><div class="section-title" data-i="friends"></div><div class="card"><p data-i="refText"></p><button class="small-btn" data-act="invite" data-i="invite"></button></div><div id="refList"></div></section>
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-btn" data-act="nav" data-arg="shopPage"><span class="nav-ico">🛒</span><span data-i="shop"></span></button>
-  <button class="nav-btn" data-act="nav" data-arg="boostersPage"><span class="nav-ico">⚡</span><span data-i="boosters"></span></button>
-  <button class="nav-btn active" data-act="nav" data-arg="homePage"><span class="nav-ico">🏠</span><span data-i="home"></span></button>
-  <button class="nav-btn" data-act="nav" data-arg="ratingPage"><span class="nav-ico">🏆</span><span data-i="ratingShort"></span></button>
-  <button class="nav-btn" data-act="nav" data-arg="settingsPage"><span class="nav-ico">⚙️</span><span data-i="settings"></span></button>
-</nav>
+<button class="nav-btn" data-act="nav" data-arg="tasksPage"><span class="nav-ico">📋</span><span data-i="tasks"></span></button>
+<button class="nav-btn" data-act="nav" data-arg="friendsPage"><span class="nav-ico">👥</span><span data-i="friends"></span></button>
+<button class="nav-btn active" data-act="nav" data-arg="homePage"><span class="nav-ico">🏠</span><span data-i="home"></span></button>
+<button class="nav-btn" data-act="nav" data-arg="ratingPage"><span class="nav-ico">🏆</span><span data-i="ratingShort"></span></button>
+<button class="nav-btn" data-act="nav" data-arg="shopPage"><span class="nav-ico">🛒</span><span data-i="shop"></span></button></nav>
 
 <div class="modal-back" id="modal"><div class="modal"><h2 id="modalTitle"></h2><div id="modalText"></div><div class="modal-actions" id="modalActions"></div></div></div>
 <div class="ad-ov" id="adOv"><div id="adT" style="font-size:15px;font-weight:800"></div><b id="adCount">3</b><div id="adX" style="color:#9aabc2;font-size:12px"></div><button id="adSkip"></button></div>
@@ -138,12 +138,12 @@ body{background:radial-gradient(ellipse at 50% -15%,#293b5c 0,#111d30 45%,#0d152
 <script>
 /* ===== Конфигурация ===== */
 const CFG={
-  API_BASE:'https://game2024-3jff.onrender.com', // Render сервери
+  BOT_USERNAME:'', // bot username without @\n  API_BASE:'https://game2024-3jff.onrender.com', // Render сервери
   ADSGRAM_BLOCK_ID:'66628',            // <-- сюда вставьте Block ID из Adsgram. Пока пусто = демо-реклама (3 сек)
-  TICKET_MS:30*60000,TICKET_MAX:5,BOOST_MAX:3,
+  TICKET_MS:3*3600000,TICKET_MAX:5,BOOST_MAX:3,
   MAX_LVL:24,                     // макс. уровень бустера; восстановление = (25 - уровень) ч: 24 ч -> 1 ч
                                   // цена улучшения: 20 + 12 * (уровень - 1) монет
-  BOOST_PRICE:15,TICKET_PRICE:20,AD_COINS:10,CHEST_SPEED_MS:3600000,CHEST_MIN_SCORE:200,
+  BOOST_PRICE:10,TICKET_PRICE:30,AD_COINS:10,CHEST_SPEED_MS:3600000,CHEST_MIN_SCORE:200,
   CHESTS:[{h:1,min:10,max:25,icon:'📦'},{h:3,min:30,max:70,icon:'🎁'},{h:8,min:90,max:200,icon:'💎'}]
 };
  /* ===== Тексты ===== */
@@ -152,9 +152,18 @@ ru:{coins:'Монеты',tickets:'Билеты',best:'Рекорд',ready:'Го�
 uz:{coins:'Tangalar',tickets:'Biletlar',best:'Rekord',ready:'O‘ynashga tayyormisiz?',goal:'Sonlarni birlashtirib 2048 ga yeting',play:'O‘ynash',resume:'Davom etish',inGame:'O‘yin davom etmoqda · ochko: {n}',boosters:'Busterlar',chests:'Sandiqlar',nextTicket:'Keyingi bilet',full:'To‘liq',score:'Ochko',swipe:'Yuqoriga, pastga, chapga yoki o‘ngga suring',eraseHint:'O‘chirish uchun sonni bosing',undo:'Bekor qilish',shuffle:'Aralashtirish',erase:'Sonni o‘chirish',giveup:'Taslim bo‘lish',shop:'Do‘kon',ticketPack:'Bilet ×1',price:'Narxi',coinsAd:'Reklama uchun tanga',coinsAdSub:'Video ko‘ring va tanga oling',starsT:'Telegram Stars orqali tanga',starsSub:'To‘lov server bosqichida ulanadi',upT:'Buster yaxshilash',upSub:'Busterlar tezroq tiklanadi',go:'Ochish',rating:'TOP 100 reyting',ratingShort:'Reyting',rAll:'Umumiy',rMonth:'Oy',rWeek:'Hafta',rDay:'Kun',ratingServer:'Global reyting server ulangandan keyin paydo bo‘ladi.',settings:'Sozlamalar',language:'Til',sound:'Ovoz',vibration:'Vibratsiya',gameData:'O‘yin ma’lumotlari',account:'Akkaunt',local:'Lokal profil',home:'Asosiy',gameOver:'GAME OVER',newGame:'Yangi o‘yin',cont:'Davom etish (📺 reklama)',toHome:'Bosh sahifa',contUsed:'Davom etish ishlatilgan',finalScore:'Ochko',chestMin:'Sandiq {n} ochkodan beriladi',noTicketsT:'Biletlar tugadi',noTicketsX:'Yangi o‘yinni video reklama ko‘rib boshlash mumkin.',watchPlay:'📺 Reklama ko‘rib o‘ynash',cancel:'Bekor qilish',noCoins:'Tanga yetarli emas',bought:'Sotib olindi',stockFull:'Zaxira to‘liq',ticketFull:'Biletlar maksimal',stock:'Zaxira',level:'Daraja',regen:'Tiklanish',perH:'{h} soatda 1 marta',nextIn:'Keyingisi',maxLvl:'MAX',chestName:'{h} soatlik sandiq',chestEmpty:'Bo‘sh',chestReady:'Tayyor!',chestOpen:'Ochish',chestFull:'Sandiq joylari to‘lgan. Yangisini olish uchun birini oching.',chestGot:'Sandiq olindi ({h} soat)',chestReward:'Mukofot',h:'soat',adFail:'Reklama ko‘rilmadi yoki mavjud emas',giveupQ:'Taslim bo‘lasizmi?',giveupX:'O‘yin joriy hisob bilan tugaydi.',yes:'Ha',no:'Yo‘q',games:'O‘ynalgan o‘yinlar',maxTile:'Eng katta plitka',adT:'Demo reklama',adX:'Bu yerda Adsgram video bo‘ladi',skip:'Yopish',serverOnly:'Bu funksiya server ulangach ishlaydi.',d_undo:'Oxirgi yurishni qaytaradi',d_shuffle:'Sonlarni tasodifiy joylaydi',d_erase:'Tanlangan sonni o‘chiradi',noUndo:'Qaytariladigan yurish yo‘q',moreAd:'Reklama uchun'},
 en:{coins:'Coins',tickets:'Tickets',best:'Best',ready:'Ready to play?',goal:'Merge numbers and reach 2048',play:'Play',resume:'Resume',inGame:'Game in progress · score: {n}',boosters:'Boosters',chests:'Chests',nextTicket:'Next ticket',full:'Full stock',score:'Score',swipe:'Swipe up, down, left or right',eraseHint:'Tap the tile you want to remove',undo:'Undo',shuffle:'Shuffle',erase:'Remove tile',giveup:'Give up',shop:'Shop',ticketPack:'Ticket ×1',price:'Price',coinsAd:'Coins for an ad',coinsAdSub:'Watch a video and get coins',starsT:'Coins with Telegram Stars',starsSub:'Payments will be connected on the server stage',upT:'Booster upgrades',upSub:'Boosters recharge faster',go:'Open',rating:'TOP 100 Ranking',ratingShort:'Ranking',rAll:'All time',rMonth:'Month',rWeek:'Week',rDay:'Day',ratingServer:'Global ranking will appear after server connection.',settings:'Settings',language:'Language',sound:'Sound',vibration:'Vibration',gameData:'Game data',account:'Account',local:'Local profile',home:'Home',gameOver:'GAME OVER',newGame:'New game',cont:'Continue (📺 ad)',toHome:'Home',contUsed:'Continue already used',finalScore:'Score',chestMin:'A chest is given from {n} points',noTicketsT:'No tickets left',noTicketsX:'You can start a new game by watching a video ad.',watchPlay:'📺 Watch ad and play',cancel:'Cancel',noCoins:'Not enough coins',bought:'Purchased',stockFull:'Stock is already full',ticketFull:'Tickets already at maximum',stock:'Stock',level:'Level',regen:'Recharge',perH:'1 per {h} h',nextIn:'Next in',maxLvl:'MAX',chestName:'{h} h chest',chestEmpty:'Empty',chestReady:'Ready!',chestOpen:'Open',chestFull:'Chest slots are full. Open a chest to receive new ones.',chestGot:'Chest received ({h} h)',chestReward:'Reward',h:'h',adFail:'Ad was not completed or is unavailable',giveupQ:'Give up?',giveupX:'The game will end with the current score.',yes:'Yes',no:'No',games:'Games played',maxTile:'Highest tile',adT:'Demo ad',adX:'Adsgram video will appear here',skip:'Close',serverOnly:'This feature will work after server integration.',d_undo:'Reverts the last move',d_shuffle:'Randomly rearranges tiles',d_erase:'Removes the selected tile',noUndo:'Nothing to undo',moreAd:'For an ad'}
 };
+Object.assign(I18N.ru,{tasks:'Задания',friends:'Друзья',refText:'Зови друзей! За каждого друга ты и друг получите по 10 монет.',invite:'Пригласить друзей'});
+Object.assign(I18N.uz,{tasks:'Vazifalar',friends:'Do‘stlar',refText:'Har bir taklif qilingan do‘st uchun ikkalangiz 10 tanga olasiz.',invite:'Do‘stlarni taklif qilish'});
+Object.assign(I18N.en,{tasks:'Tasks',friends:'Friends',refText:'Invite a friend: both receive 10 coins.',invite:'Invite friends'});
+// Fill with your actual Telegram channel, group and partnership links.
+const TASK_LINKS={channel:'',group:'',partner:''};
+const TASK_LABELS={ru:['Игровой канал','Игровая группа','Пригласить друзей','Связь для партнёрства'],uz:['O‘yin kanali','O‘yin guruhi','Do‘stlarni taklif qilish','Hamkorlik uchun aloqa'],en:['Game channel','Game group','Invite friends','Partnership contact']};
+function renderTasks(){const el=$('taskList');if(!el)return;const labels=TASK_LABELS[S.set.lang]||TASK_LABELS.ru;el.innerHTML=['channel','group','invite','partner'].map((k,i)=>`<div class="card"><div class="card-row"><div><h3>${labels[i]}</h3><p>+10 🪙</p></div><button class="small-btn" data-act="task" data-arg="${k}" ${S.tasks?.[k]?'disabled':''}>${S.tasks?.[k]?'✓':'➜'}</button></div></div>`).join('')}
+function doTask(k){if(k==='invite'){inviteFriend();return}const url=TASK_LINKS[k];if(!url){toast('Ссылка ещё не настроена');return}window.Telegram?.WebApp?.openTelegramLink?.(url);if(!window.Telegram?.WebApp)window.open(url,'_blank');toast('Проверка задания требует настройки сервера')}
+function inviteFriend(){const bot=CFG.BOT_USERNAME;if(!bot){toast('Укажите имя бота в CFG.BOT_USERNAME');return}const id=window.Telegram?.WebApp?.initDataUnsafe?.user?.id;if(!id)return toast(tr('serverOnly'));const url='https://t.me/'+bot+'?startapp=ref_'+id;window.Telegram.WebApp.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url));}
 /* ===== Состояние ===== */
 const KEY='2048-state-v1';
-const fresh=()=>({v:1,coins:50,best:0,tickets:5,ticketNext:0,boosts:{undo:{n:3,l:1,next:0},shuffle:{n:3,l:1,next:0},erase:{n:3,l:1,next:0}},chests:[null,null,null,null],set:{lang:'ru',sound:true,vib:true},stats:{games:0,maxTile:0},game:null,results:[]});
+const fresh=()=>({v:1,coins:50,best:0,tickets:5,ticketNext:0,boosts:{undo:{n:3,l:1,next:0},shuffle:{n:3,l:1,next:0},erase:{n:3,l:1,next:0}},chests:[null,null,null,null],set:{lang:'ru',sound:true,vib:true},stats:{games:0,maxTile:0},game:null});
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(fresh(),s)}catch(e){}return fresh()}
 let S=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -167,7 +176,7 @@ async function apiRequest(path,options={}){
   const headers={'Content-Type':'application/json','X-Telegram-Init-Data':initData,...(options.headers||{})};
   const response=await fetch(CFG.API_BASE+path,{...options,headers});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok){const err=new Error(data.message||data.error||('HTTP '+response.status));err.status=response.status;throw err}
+  if(!response.ok)throw new Error(data.message||data.error||('HTTP '+response.status));
   return data;
 }
 async function connectServer(){
@@ -180,41 +189,29 @@ async function connectServer(){
     S.stats.games=Math.max(S.stats.games,Number(data.player.gamesPlayed)||0);
     S.stats.maxTile=Math.max(S.stats.maxTile,Number(data.player.maxTile)||0);
     save();renderAll();
-    flushResults();$('accountInfo').textContent=data.player.username?'@'+data.player.username:data.player.displayName;
+    $('accountInfo').textContent=data.player.username?'@'+data.player.username:data.player.displayName;
   }catch(error){console.warn('API connection:',error.message);$('accountInfo').textContent='Server: '+error.message;}
   finally{API.pending=false;}
 }
-/* Партия натижаси avval навбатга (localStorage) тушади ва сервер қабул қилмагунча қайта юборилади.
-   gameId бир хил бўлгани учун сервер уни икки марта ёзмайди (idempotent). */
-function sendGameResult(game){
-  if(game&&game.gameId&&!S.results.some(r=>r.gameId===game.gameId)){
-    S.results.push({gameId:game.gameId,score:game.score,maxTile:Math.max(0,...game.tiles.map(t=>Number(t.v)||0))});save()}
-  flushResults()}
-let flushing=false;
-async function flushResults(){
-  if(flushing||!S.results.length||!telegramInitData())return;
-  flushing=true;
-try{
-    while(S.results.length){
-      const r=S.results[0];
-      try{await apiRequest('/api/game/result',{method:'POST',body:JSON.stringify(r)})}
-      catch(error){
-        // 400/409/422: сервер бу натижани қабул қилмайди ёки аллақачон ёзилган — қайта уриниш фойда бермайди
-        if(![400,409,422].includes(error.status)){console.warn('Natija yuborilmadi, keyinroq qayta uriniladi:',error.message);return}
-        console.warn('Natija serverda rad etildi:',error.message)}
-      S.results.shift();save()}
-    API.online=true}
-  finally{flushing=false}}
+async function sendGameResult(game){
+  if(!game||game.sentToServer||!telegramInitData())return;
+  game.sentToServer=true;save();
+  try{
+    const maxTile=Math.max(0,...game.tiles.map(t=>Number(t.v)||0));
+    await apiRequest('/api/game/result',{method:'POST',body:JSON.stringify({gameId:game.gameId,score:game.score,maxTile})});
+    API.online=true;
+  }catch(error){game.sentToServer=false;save();console.warn('Natijani serverga yuborib bo‘lmadi:',error.message);}
+}
 async function loadLeaderboard(){
   if(!telegramInitData())return;
   const period=ratingPeriod;
   try{
     const data=await apiRequest('/api/leaderboard?period='+period);
     API.leaderboards[period]=data.entries||[];
-    const box=document.querySelector('#ratingPage .card');
+    const box=document.querySelector('#ratingPage .card:last-child');
     if(!box)return;
     const rows=API.leaderboards[period];
-    box.innerHTML=rows.length?'<div style="display:grid;gap:9px">'+rows.map(r=>`<div class="card-row" style="border-bottom:1px solid #30415b;padding-bottom:8px"><b>#${r.rank} ${escapeHtml(r.display_name||'Player')}</b><strong>${Number(r.score)||0}</strong></div>`).join('')+'</div>':'<div class="empty">Hozircha natijalar yo‘q</div>';
+    box.innerHTML=rows.length?'<div style="display:grid;gap:9px">'+rows.map(r=>`<div class="card-row" style="border-bottom:1px solid #30415b;padding-bottom:8px"><b>#${r.rank} ${escapeHtml(r.display_name||'Player')}</b><strong>${Number(r.score)||0}${period==='month'&&r.rank<=3?' · $'+[30,15,5][r.rank-1]:''}</strong></div>`).join('')+'</div>':'<div class="empty">Hozircha natijalar yo‘q</div>';
   }catch(error){console.warn('Leaderboard:',error.message)}
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -233,15 +230,13 @@ function buzz(k){if(!S.set.vib)return;const h=window.Telegram?.WebApp?.HapticFee
 /* ===== Таймеры: билеты и бустеры ===== */
 function tick(){const now=Date.now();let ch=false;
   if(S.tickets<CFG.TICKET_MAX){if(!S.ticketNext)S.ticketNext=now+CFG.TICKET_MS;while(S.tickets<CFG.TICKET_MAX&&now>=S.ticketNext){S.tickets++;S.ticketNext+=CFG.TICKET_MS;ch=true}if(S.tickets>=CFG.TICKET_MAX)S.ticketNext=0}else S.ticketNext=0;
-  for(const k in S.boosts){const b=S.boosts[k],iv=regenMs(b.l);if(b.n<CFG.BOOST_MAX){if(!b.next)b.next=now+iv;while(b.n<CFG.BOOST_MAX&&now>=b.next){b.n++;b.next+=iv;ch=true}if(b.n>=CFG.BOOST_MAX)b.next=0}else b.next=0}
   if(ch)save();return ch}
 const sig=()=>S.tickets+'|'+Object.values(S.boosts).map(b=>b.n).join(',')+'|'+S.chests.map(c=>c?(Date.now()>=c.readyAt?1:0):'-').join('');
 let lastSig='';
 function updateTimers(){const now=Date.now();document.querySelectorAll('[data-tick]').forEach(el=>{const[k,a]=el.dataset.tick.split(':');let t=0;if(k==='ticket')t=S.ticketNext;else if(k==='boost')t=S.boosts[a].next;else if(k==='chest'){const c=S.chests[a];t=c?c.readyAt:0}
   if(k==='ticket'&&!t){el.textContent=tr('full');return}el.textContent=t?fmt(t-now):''})}
 setInterval(()=>{tick();const s=sig();if(s!==lastSig){lastSig=s;renderAll()}else updateTimers()},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderAll();flushResults()}});
-window.addEventListener('online',flushResults);setInterval(flushResults,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderAll()}});
 /* ===== Реклама (Adsgram) ===== */
 let adCtrl=null;
 function adProblem(why){console.warn('Adsgram:',why)}
@@ -256,9 +251,8 @@ function showAd(){return new Promise(res=>{
       adCtrl.show().then(r=>res(!!(r&&r.done))).catch(r=>{if(r&&r.error)adProblem((r.state||'')+': '+(r.description||'error'));res(false)})}
     catch(e){adProblem(e&&e.message||String(e));res(false)}
     return}
-  const o=$('adOv');o.style.display='flex';let n=3;$('adCount').textContent=n;
-  const end=v=>{clearInterval(iv);o.style.display='none';res(v)};
-  const iv=setInterval(()=>{n--;$('adCount').textContent=n;if(n<=0)end(true)},1000);$('adSkip').onclick=()=>end(false)})}
+  res(false)})}
+
 async function watchAd(){const ok=await showAd();if(!ok)toast(tr('adFail'));return ok}
 /* ===== UI-помощники ===== */
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -303,17 +297,17 @@ function move(dir){const g=G();if(!g||g.over||eraseMode)return;
   if(!canMove()){g.over=true;save();setTimeout(showGameOver,380)}else save()}
 function useBooster(k){const g=G();if(!g||g.over)return;const b=S.boosts[k];
   if(k==='erase'&&eraseMode){setErase(false);return}
-  if(b.n<=0){toast(tr('moreAd'));showPage('boostersPage');return}
+  if(b.n<=0){modal({title:tr(k),text:tr('moreAd'),btns:[{l:'📺 '+tr('moreAd'),cls:'primary-btn',fn:async()=>{if(await adBoost(k))useBooster(k)}},{l:tr('cancel')}]});return}
   if(k==='undo'){if(!g.snap){toast(tr('noUndo'));return}g.tiles=g.snap.tiles.map(t=>({...t}));g.score=g.snap.score;g.snap=null;spend('undo');fullRebuild()}
   else if(k==='shuffle'){const cells=[...Array(16).keys()].sort(()=>Math.random()-.5);g.tiles.forEach((t,i)=>{t.r=cells[i]>>2;t.c=cells[i]&3});g.snap=null;spend('shuffle');renderTiles()}
   else if(k==='erase'){if(!g.tiles.length)return;setErase(true)}
   save();renderAll()}
-function spend(k){const b=S.boosts[k];b.n--;if(!b.next)b.next=Date.now()+regenMs(b.l)}
+function spend(k){S.boosts[k].n--}
 function setErase(on){eraseMode=on;$('boardWrap').classList.toggle('erase-on',on);$('bErase').classList.toggle('on',on);const h=$('hint');h.textContent=tr(on?'eraseHint':'swipe');h.classList.toggle('warn',on)}
 function eraseTile(id){const g=G();if(!g||!eraseMode)return;const i=g.tiles.findIndex(t=>t.id===id);if(i<0)return;g.tiles.splice(i,1);g.snap=null;spend('erase');setErase(false);buzz('hard');snd('tap');renderTiles();save();renderAll()}
 /* ===== Жизненный цикл игры ===== */
 function begin(){S.game={tiles:[],score:0,over:false,cont:false,nid:1,snap:null,gameId:(crypto.randomUUID?crypto.randomUUID():('g'+Date.now()+Math.random().toString(36).slice(2,10)))};spawn();spawn();setErase(false);save();fullRebuild();showPage('gamePage');renderAll()}
-function startNew(){if(S.tickets<=0){modal({title:tr('noTicketsT'),text:tr('noTicketsX'),btns:[{l:tr('watchPlay'),cls:'primary-btn',fn:async()=>{if(await watchAd())begin();else showPage('homePage')}},{l:tr('cancel'),fn:()=>showPage('homePage')}]});return}
+function startNew(){if(S.tickets<=0){info(tr('noTicketsT'),tr('nextTicket')+': '+fmt(S.ticketNext-Date.now()));return}
   S.tickets--;if(!S.ticketNext)S.ticketNext=Date.now()+CFG.TICKET_MS;begin()}
 function showGameOver(){const g=G();if(!g)return;g.over=true;save();setErase(false);snd('over');buzz('err');
   const note=g.score<CFG.CHEST_MIN_SCORE?'<p style="font-size:11px;margin-top:8px">'+tr('chestMin',{n:CFG.CHEST_MIN_SCORE})+'</p>':'';
@@ -324,30 +318,20 @@ function showGameOver(){const g=G();if(!g)return;g.over=true;save();setErase(fal
 function applyContinue(){const g=G();g.over=false;g.cont=true;g.snap=null;
   if(!canMove()){const rm=[...g.tiles].sort((a,b)=>a.v-b.v||Math.random()-.5).slice(0,4).map(t=>t.id);g.tiles=g.tiles.filter(t=>!rm.includes(t.id))}
   save();fullRebuild();renderAll();showPage('gamePage')}
-function settleGame(){const g=G();if(!g)return;sendGameResult(g);S.stats.games++;S.stats.maxTile=Math.max(S.stats.maxTile,...g.tiles.map(t=>t.v),0);
-  if(g.score>=CFG.CHEST_MIN_SCORE){const slot=S.chests.indexOf(null);
-    if(slot<0)toast(tr('chestFull'));
-    else{const tier=g.score<1500?0:g.score<6000?1:2,T=CFG.CHESTS[tier];S.chests[slot]={tier,reward:T.min+Math.floor(Math.random()*(T.max-T.min+1)),readyAt:Date.now()+T.h*3600000};toast(tr('chestGot',{h:T.h}))}}
-  S.game=null;save();els.clear();$('tiles').innerHTML='';renderAll()}
-/* ===== Сундуки, магазин, бустеры ===== */
-function openChest(i){const c=S.chests[i];if(!c||Date.now()<c.readyAt)return;S.coins+=c.reward;S.chests[i]=null;save();snd('chest');buzz('hard');renderAll();
-  modal({title:CFG.CHESTS[c.tier].icon+' '+tr('chestName',{h:CFG.CHESTS[c.tier].h}),html:`<p>${tr('chestReward')}</p><div class="big-num">+${c.reward} 🪙</div>`,btns:[{l:'OK',cls:'primary-btn'}]})}
-async function speedChest(i){const c=S.chests[i];if(!c)return;if(!await watchAd())return;c.readyAt-=CFG.CHEST_SPEED_MS;save();renderAll()}
+function settleGame(){const g=G();if(!g)return;sendGameResult(g);S.stats.games++;S.stats.maxTile=Math.max(S.stats.maxTile,...g.tiles.map(t=>t.v),0);S.game=null;save();els.clear();$('tiles').innerHTML='';renderAll()}
+function priceOf(id){return id==='undo'?5:10}
 function buy(id){if(id==='ticket'){if(S.tickets>=CFG.TICKET_MAX)return toast(tr('ticketFull'));if(S.coins<CFG.TICKET_PRICE)return toast(tr('noCoins'));S.coins-=CFG.TICKET_PRICE;S.tickets++;if(S.tickets>=CFG.TICKET_MAX)S.ticketNext=0}
-  else{const b=S.boosts[id];if(b.n>=CFG.BOOST_MAX)return toast(tr('stockFull'));if(S.coins<CFG.BOOST_PRICE)return toast(tr('noCoins'));S.coins-=CFG.BOOST_PRICE;b.n++;if(b.n>=CFG.BOOST_MAX)b.next=0}
+  else{const b=S.boosts[id];if(!b)return;const p=priceOf(id);if(S.coins<p)return toast(tr('noCoins'));S.coins-=p;b.n++}
   save();snd('tap');toast(tr('bought'));renderAll()}
-async function adBoost(id){const b=S.boosts[id];if(b.n>=CFG.BOOST_MAX)return toast(tr('stockFull'));if(!await watchAd())return;b.n++;if(b.n>=CFG.BOOST_MAX)b.next=0;save();renderAll()}
+async function adBoost(id){const b=S.boosts[id];if(!b||!await watchAd())return false;b.n++;save();renderAll();return true}
 async function adCoins(){if(!await watchAd())return;S.coins+=CFG.AD_COINS;save();toast('+'+CFG.AD_COINS+' 🪙');renderAll()}
-function upgrade(id){const b=S.boosts[id];if(b.l>=CFG.MAX_LVL)return;const p=upPrice(b.l);if(S.coins<p)return toast(tr('noCoins'));S.coins-=p;b.l++;if(b.next)b.next=Math.min(b.next,Date.now()+regenMs(b.l));save();snd('tap');renderAll()}
+function upgrade(){}
+function renderChests(){}
 /* ===== Отрисовка ===== */
 const BICON={undo:'↶',shuffle:'🔀',erase:'✖'};
-function renderBoosters(){$('boosterList').innerHTML=['undo','shuffle','erase'].map(id=>{const b=S.boosts[id],max=b.l>=CFG.MAX_LVL;
-  return`<div class="card"><h3>${BICON[id]} ${tr(id)}</h3><p>${tr('d_'+id)}</p><p style="margin-top:6px">${tr('stock')}: <b>${b.n}/${CFG.BOOST_MAX}</b> · ${tr('level')}: <b>${b.l}/${CFG.MAX_LVL}</b></p><p>${tr('regen')}: <b>${tr('perH',{h:regenH(b.l)})}</b>${b.n<CFG.BOOST_MAX?` · ${tr('nextIn')}: <b data-tick="boost:${id}"></b>`:''}</p>
-  <div class="btn-row"><button class="small-btn hi" data-act="adboost" data-arg="${id}">📺 +1</button><button class="small-btn" data-act="buy" data-arg="${id}">${CFG.BOOST_PRICE} 🪙</button><button class="small-btn" data-act="upgrade" data-arg="${id}" ${max?'disabled':''}>${max?tr('maxLvl'):'⬆ '+upPrice(b.l)+' 🪙'}</button></div></div>`}).join('')}
-function renderChests(){const now=Date.now();$('chestGrid').innerHTML=S.chests.map((c,i)=>{if(!c)return`<div class="slot empty"><span class="si">▫️</span><small>${tr('chestEmpty')}</small></div>`;const T=CFG.CHESTS[c.tier];
-  return`<div class="slot"><span class="si">${T.icon}</span><b>${tr('chestName',{h:T.h})}</b>${now>=c.readyAt?`<small class="ok">${tr('chestReady')}</small><button class="small-btn hi" data-act="copen" data-arg="${i}">${tr('chestOpen')}</button>`:`<small data-tick="chest:${i}"></small><button class="small-btn" data-act="cspeed" data-arg="${i}">📺 −1 ${tr('h')}</button>`}</div>`}).join('')}
+function renderBoosters(){$('boosterList').innerHTML=['undo','shuffle','erase'].map(id=>{const b=S.boosts[id];return `<div class="card"><h3>${BICON[id]} ${tr(id)}</h3><p>${tr('d_'+id)}</p><p>${tr('stock')}: ${b.n}</p><div class="btn-row"><button class="small-btn hi" data-act="adboost" data-arg="${id}">📺 +1</button><button class="small-btn" data-act="buy" data-arg="${id}">${priceOf(id)} 🪙</button></div></div>`}).join('')}
 let ratingPeriod='all';
-function renderRating(){document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));const pt=$('ratingPeriodT');if(pt)pt.textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod]);if(API.online||telegramInitData())loadLeaderboard()}
+function renderRating(){$('prizes').style.display=ratingPeriod==='month'?'block':'none';document.querySelectorAll('#ratingTabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.arg===ratingPeriod));const pt=$('ratingPeriodT');if(pt)pt.textContent=tr({all:'rAll',month:'rMonth',week:'rWeek',day:'rDay'}[ratingPeriod]);if(API.online||telegramInitData())loadLeaderboard()}
 function renderAll(){const g=G(),B=S.boosts;
   document.querySelectorAll('.w-coins').forEach(e=>e.textContent=S.coins);document.querySelectorAll('.w-tickets').forEach(e=>e.textContent=S.tickets+'/'+CFG.TICKET_MAX);renderRating();
   $('coins').textContent=S.coins;$('tickets').textContent=S.tickets+'/'+CFG.TICKET_MAX;$('bestHome').textContent=S.best;$('best').textContent=S.best;
@@ -357,7 +341,7 @@ function renderAll(){const g=G(),B=S.boosts;
   if(!eraseMode)$('hint').textContent=tr('swipe');
   $('statsInfo').textContent=`${tr('games')}: ${S.stats.games} · ${tr('best')}: ${S.best} · ${tr('maxTile')}: ${S.stats.maxTile}`;
   $('sound').checked=S.set.sound;$('vibration').checked=S.set.vib;
-  renderBoosters();renderChests();updateTimers();lastSig=sig()}
+  renderBoosters();renderTasks();renderChests();updateTimers();lastSig=sig()}
 function setLang(v){S.set.lang=v;save();document.documentElement.lang=v;$('lang').value=v;$('langSetting').value=v;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
   $('adT').textContent=tr('adT');$('adX').textContent=tr('adX');$('adSkip').textContent=tr('skip');if(!window.Telegram?.WebApp?.initDataUnsafe?.user)$('accountInfo').textContent=tr('local');renderAll()}
 /* ===== События ===== */
@@ -368,7 +352,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     case'play':{const g=G();if(g&&g.over){showPage('gamePage');showGameOver()}else if(g){showPage('gamePage')}else startNew();break}
     case'use':useBooster(x);break;
     case'giveup':if(G()&&!G().over)modal({title:tr('giveupQ'),text:tr('giveupX'),btns:[{l:tr('yes'),cls:'primary-btn',fn:showGameOver},{l:tr('no')}]});break;
-    case'buy':buy(x);break;case'adboost':adBoost(x);break;case'upgrade':upgrade(x);break;case'adcoins':adCoins();break;
+    case'task':doTask(x);break;case'invite':inviteFriend();break;case'buy':buy(x);break;case'adboost':adBoost(x);break;case'upgrade':upgrade(x);break;case'adcoins':adCoins();break;
     case'copen':openChest(+x);break;case'cspeed':speedChest(+x);break;
     case'stars':info('⭐ Telegram Stars',tr('serverOnly'));break;
   }});
